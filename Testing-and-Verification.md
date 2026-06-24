@@ -1,0 +1,134 @@
+# Testing and Verification
+
+This page captures the normal validation flow for PumpSync changes across the iOS app and backend.
+
+## iOS Project Validation
+
+Regenerate the Xcode project whenever files or project settings change:
+
+```sh
+xcodegen generate
+```
+
+List schemes and destinations:
+
+```sh
+xcodebuild -list -project PumpSync.xcodeproj
+xcodebuild -showdestinations -project PumpSync.xcodeproj -scheme PumpSync
+```
+
+Run the main iOS test lane:
+
+```sh
+xcodebuild test -project PumpSync.xcodeproj -scheme PumpSync -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest'
+```
+
+Keep validation output unfiltered. Raw `xcodebuild` may print Xcode/simulator runtime warnings that are useful for diagnosis.
+
+## iOS Test Coverage Areas
+
+Current unit/UI coverage includes:
+
+- Auth service behavior.
+- Backend session storage.
+- Diagnostics log storage.
+- Health access behavior.
+- Hosted subscription presentation.
+- Initial import range logic.
+- JSON codec behavior.
+- Native diagnostics storage.
+- Support bundle construction.
+- Sync view behavior.
+- UI launch coverage.
+
+For iOS changes, include focused tests for the touched area and run the full `PumpSync` scheme test action when possible.
+
+## Physical Device Validation
+
+Physical iPhone validation is separate from simulator validation. Resolve the connected destination each time:
+
+```sh
+xcodebuild -showdestinations -project PumpSync.xcodeproj -scheme PumpSync
+xcrun devicectl list devices
+```
+
+Build/install with the resolved device ID and a fresh build output path. Do not claim launch proof unless the app was installed and opened on the actual device.
+
+## Backend Validation
+
+Expected backend branch validation:
+
+```sh
+dotnet restore PumpSync.Backend.slnx
+dotnet build PumpSync.Backend.slnx --configuration Release
+dotnet test PumpSync.Backend.slnx --configuration Release
+docker build -t pumpsync-backend:local .
+az bicep build --file infra/bicep/main.bicep
+az bicep build --file infra/bicep/main.subscription.bicep
+```
+
+Run the API directly:
+
+```sh
+ASPNETCORE_URLS=http://localhost:8080 dotnet run --project src/PumpSync.Api/PumpSync.Api.csproj
+curl http://localhost:8080/api/v1/capabilities
+curl http://localhost:8080/health
+```
+
+Run the Docker Compose demo:
+
+```sh
+cp .env.example .env
+docker compose up --build
+curl http://localhost:8080/api/v1/capabilities
+curl http://localhost:8080/health
+```
+
+## Hosted Smoke Tests
+
+Nonprod hosted capabilities:
+
+```sh
+curl --fail https://ca-pumpsync-nonprod-api.gentlesea-b1e8a783.eastus2.azurecontainerapps.io/api/v1/capabilities
+```
+
+Unauthenticated hosted status should return `401`:
+
+```sh
+curl --silent --output /tmp/status.json --write-out '%{http_code}' https://ca-pumpsync-nonprod-api.gentlesea-b1e8a783.eastus2.azurecontainerapps.io/api/v1/status
+```
+
+Demo capabilities:
+
+```sh
+curl --fail https://demo.pumpsync.ericslutz.dev/api/v1/capabilities
+```
+
+Unauthenticated demo status should return `401`:
+
+```sh
+curl --silent --output /tmp/status.json --write-out '%{http_code}' https://demo.pumpsync.ericslutz.dev/api/v1/status
+```
+
+## Manual Verification
+
+Automated tests do not replace real flow checks. For user-facing changes, verify the relevant path:
+
+- Hosted subscription purchase/restore in the correct StoreKit environment.
+- Self-host URL entry and session creation.
+- Tandem credential save, validate, and delete.
+- HealthKit permission request and Apple Health writes.
+- Sync status, error, support, privacy, and settings copy.
+- Duplicate-prevention behavior on repeated syncs.
+- Synthetic demo connection with the public demo backend and demo credentials.
+- Data deletion request link and installation ID support path.
+
+## Definition of Done
+
+A change is not complete until:
+
+- The touched repository's focused tests pass.
+- Broader iOS/backend validation is run when the behavior crosses repo boundaries.
+- `git diff --check` passes.
+- Route wording preserves `/api/v1` as the backend route contract.
+- Wiki and source docs are updated when behavior or operational status changes.
