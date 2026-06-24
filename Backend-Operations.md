@@ -45,13 +45,9 @@ Deploy with the GitHub `Deploy Backend` workflow. The workflow restores, builds,
 
 The iOS app does not choose a registry. It only stores a backend base URL.
 
-## Current Nonprod Deployment
+## Hosted Environment Validation
 
-Hosted nonprod API base URL:
-
-```text
-https://ca-pumpsync-nonprod-api.gentlesea-b1e8a783.eastus2.azurecontainerapps.io/api
-```
+Public docs intentionally avoid listing live hosted backend endpoint values. Use the `Deploy Backend` workflow output, Azure Container Apps configuration, App Configuration, or trusted operator notes to retrieve the current hosted base URL.
 
 Current hosted image recorded in backend docs:
 
@@ -62,8 +58,8 @@ ghcr.io/eslutz/pumpsync-backend:latest
 Smoke test:
 
 ```sh
-curl --fail https://ca-pumpsync-nonprod-api.gentlesea-b1e8a783.eastus2.azurecontainerapps.io/api/v1/capabilities
-curl --silent --output /tmp/status.json --write-out '%{http_code}' https://ca-pumpsync-nonprod-api.gentlesea-b1e8a783.eastus2.azurecontainerapps.io/api/v1/status
+curl --fail <hosted-api-base-url>/v1/capabilities
+curl --silent --output /tmp/status.json --write-out '%{http_code}' <hosted-api-base-url>/v1/status
 ```
 
 The unauthenticated status call should return `401`.

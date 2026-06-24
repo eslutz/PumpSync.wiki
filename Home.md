@@ -42,6 +42,14 @@ PumpSync supports:
 - [[Privacy Policy|Privacy-Policy]]
 - [[Contributing|Contributing]]
 
+## Public Website
+
+Use the PumpSync website for user-facing support and policy pages:
+
+- [Support](https://pumpsync.ericslutz.dev/support/)
+- [Privacy Policy](https://pumpsync.ericslutz.dev/privacy/)
+- [Account and Data Deletion](https://pumpsync.ericslutz.dev/privacy/data-deletion/)
+
 ## Source Documents
 
 The source repositories remain authoritative for implementation details:

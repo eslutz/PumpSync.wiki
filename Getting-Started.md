@@ -75,17 +75,15 @@ curl http://localhost:8080/api/v1/capabilities
 curl http://localhost:8080/health
 ```
 
-## Backend URLs
+## Backend URL Shape
 
 PumpSync app-entered backend URLs should include `/api` unless a reverse proxy intentionally maps the backend API at the domain root. The app appends `/v1/...` endpoint paths.
 
-Common base URLs:
+Public docs intentionally avoid listing live hosted backend endpoint values. Use the iOS `project.yml` configuration when working in the app repository, and use backend deployment outputs or trusted operator notes when validating hosted environments.
 
 | Use | Base URL |
 | --- | --- |
 | Local Docker/API | `http://localhost:8080/api` |
-| Hosted nonprod | `https://ca-pumpsync-nonprod-api.gentlesea-b1e8a783.eastus2.azurecontainerapps.io/api` |
-| Production release | `https://api.pumpsync.ericslutz.dev/api` |
 | Public demo | `https://demo.pumpsync.ericslutz.dev/api` |
 
 ## Useful Links

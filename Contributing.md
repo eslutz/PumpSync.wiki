@@ -60,6 +60,8 @@ git diff --check
 
 Keep this wiki current when project behavior changes. Keep detailed implementation and operational runbooks in the owning source repository, then link to them from the relevant wiki page.
 
+Use the public PumpSync website for user-facing support, privacy, and account/data deletion instructions. Do not duplicate that public policy copy in the wiki.
+
 Important source docs:
 
 - [`PumpSync/README.md`](https://github.com/eslutz/PumpSync/blob/main/README.md)

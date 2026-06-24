@@ -12,11 +12,11 @@ Current App Store evidence lives in [`PumpSync/docs/app-store/`](https://github.
 
 ## StoreKit Routing
 
-| Purpose | Scheme | Configuration | StoreKit environment | Backend URL |
+| Purpose | Scheme | Configuration | StoreKit environment | Hosted environment |
 | --- | --- | --- | --- | --- |
-| Local Xcode install | `PumpSync` | `Debug` | Sandbox | `https://ca-pumpsync-nonprod-api.gentlesea-b1e8a783.eastus2.azurecontainerapps.io/api` |
-| TestFlight upload | `PumpSync Beta` | `Beta` archive | Sandbox | `https://ca-pumpsync-nonprod-api.gentlesea-b1e8a783.eastus2.azurecontainerapps.io/api` |
-| App Store release | `PumpSync` | `Release` archive | Production | `https://api.pumpsync.ericslutz.dev/api` |
+| Local Xcode install | `PumpSync` | `Debug` | Sandbox | Nonprod hosted API |
+| TestFlight upload | `PumpSync Beta` | `Beta` archive | Sandbox | Nonprod hosted API |
+| App Store release | `PumpSync` | `Release` archive | Production | Production hosted API |
 
 TestFlight and development-signed purchases use Apple's sandbox and do not charge real money. App Store release builds use the production App Store transaction environment.
 
@@ -52,14 +52,15 @@ Self-host SQLite stores the same operational state in the configured self-host d
 
 ## Account and Data Deletion
 
-Users may delete Tandem credentials in the app. Users may request deletion of PumpSync hosted server-side metadata from the app's Data Handling section or through the support contact listed on the App Store product page or TestFlight invitation.
+Use the public website for user-facing privacy and deletion instructions:
 
-Deleting PumpSync does not automatically delete samples already written to Apple Health. Users manage Apple Health records in the Apple Health app.
+- [Privacy Policy](https://pumpsync.ericslutz.dev/privacy/)
+- [Account and Data Deletion](https://pumpsync.ericslutz.dev/privacy/data-deletion/)
+- [Support](https://pumpsync.ericslutz.dev/support/)
 
-See:
+Implementation references:
 
 - [[Privacy Policy|Privacy-Policy]]
-- [`PumpSync/docs/legal/data-deletion-request.md`](https://github.com/eslutz/PumpSync/blob/main/docs/legal/data-deletion-request.md)
 - [`PumpSync-Backend/docs/data-deletion.md`](https://github.com/eslutz/PumpSync-Backend/blob/main/docs/data-deletion.md)
 
 ## Medical Disclaimer

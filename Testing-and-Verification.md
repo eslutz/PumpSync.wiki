@@ -86,16 +86,18 @@ curl http://localhost:8080/health
 
 ## Hosted Smoke Tests
 
-Nonprod hosted capabilities:
+Hosted environment smoke tests should use the trusted base URL from deployment output, App Configuration, or operator notes instead of copying live endpoint values into public docs. Include `/api` in the base URL unless the reverse proxy intentionally maps the API at the domain root.
+
+Capabilities:
 
 ```sh
-curl --fail https://ca-pumpsync-nonprod-api.gentlesea-b1e8a783.eastus2.azurecontainerapps.io/api/v1/capabilities
+curl --fail <hosted-api-base-url>/v1/capabilities
 ```
 
-Unauthenticated hosted status should return `401`:
+Unauthenticated status should return `401`:
 
 ```sh
-curl --silent --output /tmp/status.json --write-out '%{http_code}' https://ca-pumpsync-nonprod-api.gentlesea-b1e8a783.eastus2.azurecontainerapps.io/api/v1/status
+curl --silent --output /tmp/status.json --write-out '%{http_code}' <hosted-api-base-url>/v1/status
 ```
 
 Demo capabilities:

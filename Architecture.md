@@ -73,13 +73,13 @@ Hosted service, self-hosting, and synthetic demo use the same API contracts and 
 
 ## Hosted Routing
 
-`project.yml` defines hosted API base URLs:
+`project.yml` defines hosted API base URLs. Public documentation should describe the environment split without publishing live hosted endpoint values.
 
-| Purpose | Scheme | Configuration | Backend URL |
+| Purpose | Scheme | Configuration | Hosted environment |
 | --- | --- | --- | --- |
-| Local Xcode install | `PumpSync` | `Debug` | `https://ca-pumpsync-nonprod-api.gentlesea-b1e8a783.eastus2.azurecontainerapps.io/api` |
-| TestFlight upload | `PumpSync Beta` | `Beta` | `https://ca-pumpsync-nonprod-api.gentlesea-b1e8a783.eastus2.azurecontainerapps.io/api` |
-| App Store release | `PumpSync` | `Release` | `https://api.pumpsync.ericslutz.dev/api` |
+| Local Xcode install | `PumpSync` | `Debug` | Nonprod hosted API |
+| TestFlight upload | `PumpSync Beta` | `Beta` | Nonprod hosted API |
+| App Store release | `PumpSync` | `Release` | Production hosted API |
 
 Debug and Beta use Apple's sandbox StoreKit environment. Release uses the production App Store transaction environment.
 
