@@ -67,9 +67,10 @@ Hosted service, self-hosting, and synthetic demo use the same API contracts and 
 2. The user saves Tandem credentials in the iOS Keychain.
 3. During validate or sync, the app sends Tandem credentials to the configured backend over HTTPS.
 4. The backend authenticates with Tandem Source, or with the synthetic demo authenticator in demo mode.
-5. The backend normalizes Tandem pump events into insulin and carbohydrate samples and returns them to the app.
-6. The app writes authorized samples to Apple Health and updates local duplicate-prevention metadata.
-7. The app and backend discard raw Tandem events and normalized samples after the response/write path completes.
+5. For a stale sync request, the backend clamps the history query to recent complete UTC days that fit within Tandem's 14-day availability boundary; the app also requests this bounded full-day window so current clients do not depend on the fallback.
+6. The backend normalizes Tandem pump events into insulin and carbohydrate samples and returns them to the app.
+7. The app writes authorized samples to Apple Health and updates local duplicate-prevention metadata.
+8. The app and backend discard raw Tandem events and normalized samples after the response/write path completes.
 
 ## Hosted Routing
 
