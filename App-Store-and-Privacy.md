@@ -61,7 +61,7 @@ Use the public website for user-facing privacy and deletion instructions:
 Implementation references:
 
 - [[Privacy Policy|Privacy-Policy]]
-- [`PumpSync-Backend/docs/data-deletion.md`](https://github.com/eslutz/PumpSync-Backend/blob/main/docs/data-deletion.md)
+- [`PumpSync.backend data deletion runbook`](https://github.com/eslutz/PumpSync-Backend/blob/main/docs/data-deletion.md)
 
 ## Medical Disclaimer
 

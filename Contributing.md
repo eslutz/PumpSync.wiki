@@ -19,7 +19,7 @@ For `eslutz/PumpSync`:
 - Regenerate with `xcodegen generate` after project changes.
 - Keep user-facing support/settings/privacy copy plain-language and avoid exposing low-value internal metadata.
 
-For `eslutz/PumpSync-Backend`:
+For PumpSync.backend (`eslutz/PumpSync-Backend`):
 
 - Keep backend API, storage, Docker/Compose, Azure Container Apps, GHCR image policy, workflows, and data deletion tooling in the backend repo.
 - Preserve `/api/v1/...` as the backend route contract.
@@ -68,5 +68,5 @@ Important source docs:
 - [`PumpSync/AGENTS.md`](https://github.com/eslutz/PumpSync/blob/main/AGENTS.md)
 - [`PumpSync/docs/app-store/`](https://github.com/eslutz/PumpSync/tree/main/docs/app-store)
 - [`PumpSync/docs/legal/`](https://github.com/eslutz/PumpSync/tree/main/docs/legal)
-- [`PumpSync-Backend/README.md`](https://github.com/eslutz/PumpSync-Backend/blob/main/README.md)
-- [`PumpSync-Backend/docs/`](https://github.com/eslutz/PumpSync-Backend/tree/main/docs)
+- [`PumpSync.backend README`](https://github.com/eslutz/PumpSync-Backend/blob/main/README.md)
+- [`PumpSync.backend docs`](https://github.com/eslutz/PumpSync-Backend/tree/main/docs)

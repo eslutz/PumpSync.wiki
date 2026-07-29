@@ -2,7 +2,7 @@
 
 PumpSync is an iOS app and backend service that syncs Tandem Source insulin and carbohydrate data into Apple Health at the user's request. The project goal is a privacy-minimizing data portability tool with two backend access paths: PumpSync Hosted through an App Store subscription, or a user-managed self-hosted backend.
 
-The iOS app lives in [`eslutz/PumpSync`](https://github.com/eslutz/PumpSync). The backend lives in [`eslutz/PumpSync-Backend`](https://github.com/eslutz/PumpSync-Backend). This wiki is the shared project documentation hub for both repositories.
+The iOS app lives in [`eslutz/PumpSync`](https://github.com/eslutz/PumpSync). The backend source of truth is PumpSync.backend, currently published as [`eslutz/PumpSync-Backend`](https://github.com/eslutz/PumpSync-Backend). This wiki is the shared project documentation hub for both repositories.
 
 ## Project Principles
 
@@ -59,5 +59,5 @@ The source repositories remain authoritative for implementation details:
 - [`PumpSync/project.yml`](https://github.com/eslutz/PumpSync/blob/main/project.yml) - XcodeGen source of truth for schemes, configurations, API base URLs, entitlements, and Info.plist values.
 - [`PumpSync/docs/app-store/`](https://github.com/eslutz/PumpSync/tree/main/docs/app-store) - App Store evidence, accessibility answers, and screenshot support.
 - [`PumpSync/docs/legal/`](https://github.com/eslutz/PumpSync/tree/main/docs/legal) - privacy policy, terms, data deletion request, and App Store privacy notes.
-- [`PumpSync-Backend/README.md`](https://github.com/eslutz/PumpSync-Backend/blob/main/README.md) - backend repository scope, modes, routes, and validation commands.
-- [`PumpSync-Backend/docs/`](https://github.com/eslutz/PumpSync-Backend/tree/main/docs) - Docker self-hosting, Azure Container Apps, synthetic demo, configuration, security/privacy, and data deletion runbooks.
+- [`PumpSync.backend README`](https://github.com/eslutz/PumpSync-Backend/blob/main/README.md) - backend repository scope, modes, routes, and validation commands.
+- [`PumpSync.backend docs`](https://github.com/eslutz/PumpSync-Backend/tree/main/docs) - Docker self-hosting, Azure Container Apps, synthetic demo, configuration, security/privacy, and data deletion runbooks.

@@ -67,18 +67,26 @@ az bicep build --file infra/bicep/main.bicep
 az bicep build --file infra/bicep/main.subscription.bicep
 ```
 
-Run the API directly:
+Run the API directly (a bare `dotnet run` fails startup validation; the minimum environment is documented in the backend's [`docs/configuration.md`](https://github.com/eslutz/PumpSync-Backend/blob/main/docs/configuration.md)):
 
 ```sh
-ASPNETCORE_URLS=http://localhost:8080 dotnet run --project src/PumpSync.Api/PumpSync.Api.csproj
+PumpSync__BackendMode=SelfHosted \
+PumpSync__DataSourceMode=SyntheticDemo \
+PumpSync__StorageProvider=Sqlite \
+SqliteStorage__DatabasePath=./pumpsync.db \
+PumpSync__ServiceTokenSigningKey=$(openssl rand -base64 32) \
+ASPNETCORE_URLS=http://localhost:8080 \
+dotnet run --project src/PumpSync.Api/PumpSync.Api.csproj
 curl http://localhost:8080/api/v1/capabilities
 curl http://localhost:8080/health
 ```
 
-Run the Docker Compose demo:
+Run the Docker Compose demo (the placeholder signing key must be replaced first):
 
 ```sh
 cp .env.example .env
+sed -i.bak "s#^PumpSync__ServiceTokenSigningKey=.*#PumpSync__ServiceTokenSigningKey=$(openssl rand -base64 32)#" .env
+rm .env.bak
 docker compose up --build
 curl http://localhost:8080/api/v1/capabilities
 curl http://localhost:8080/health
@@ -86,7 +94,7 @@ curl http://localhost:8080/health
 
 ## Hosted Smoke Tests
 
-Hosted environment smoke tests should use the trusted base URL from deployment output, App Configuration, or operator notes instead of copying live endpoint values into public docs. Include `/api` in the base URL unless the reverse proxy intentionally maps the API at the domain root.
+Hosted environment smoke tests should use the trusted base URL from deployment output or operator notes instead of copying live endpoint values into public docs. Include `/api` in the base URL unless the reverse proxy intentionally maps the API at the domain root.
 
 Capabilities:
 

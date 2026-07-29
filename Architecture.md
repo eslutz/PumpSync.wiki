@@ -7,7 +7,7 @@ PumpSync is split across a frontend-only iOS repository and a backend-only ASP.N
 | Repository | Owns | Does not own |
 | --- | --- | --- |
 | [`eslutz/PumpSync`](https://github.com/eslutz/PumpSync) | SwiftUI iOS app, HealthKit writes, StoreKit subscription UI, App Store/TestFlight metadata, screenshots, app legal docs, iOS CI. | Backend API projects, Dockerfiles, container publishing, Azure infrastructure, backend deploy workflows, data deletion tooling. |
-| [`eslutz/PumpSync-Backend`](https://github.com/eslutz/PumpSync-Backend) | ASP.NET Core API, Docker/Compose self-hosting, Azure Container Apps infrastructure, backend deploy workflows, data deletion tooling, hosted/demo operations. | iOS app UI, App Store screenshots, iOS project generation, iOS signing. |
+| [`eslutz/PumpSync-Backend`](https://github.com/eslutz/PumpSync-Backend) / PumpSync.backend | ASP.NET Core API, Docker/Compose self-hosting, Azure Container Apps infrastructure, backend deploy workflows, data deletion tooling, hosted/demo operations. | iOS app UI, App Store screenshots, iOS project generation, iOS signing. |
 
 If an iOS change requires backend behavior or URL changes, update the backend repository first, then update `project.yml` and iOS docs with the resulting base URL.
 
@@ -65,11 +65,11 @@ Hosted service, self-hosting, and synthetic demo use the same API contracts and 
 
 1. The app obtains a PumpSync service token through hosted subscription session creation or self-host session creation.
 2. The user saves Tandem credentials in the iOS Keychain.
-3. During validate or sync, the app sends Tandem credentials to the configured backend over HTTPS.
+3. During validate or sync, the app sends Tandem credentials — plus the device's IANA time zone, which the backend uses to anchor Tandem's pump-local timestamps — to the configured backend over HTTPS.
 4. The backend authenticates with Tandem Source, or with the synthetic demo authenticator in demo mode.
-5. For a stale sync request, the backend clamps the history query to recent complete UTC days that fit within Tandem's 14-day availability boundary; the app also requests this bounded full-day window so current clients do not depend on the fallback.
-6. The backend normalizes Tandem pump events into insulin and carbohydrate samples and returns them to the app.
-7. The app writes authorized samples to Apple Health and updates local duplicate-prevention metadata.
+5. The backend clamps the requested history window to Tandem's ~14-day availability boundary and reports the effective window in the response; the app surfaces a data-gap notice when the clamp discarded part of the requested range.
+6. The backend normalizes Tandem pump events into insulin and carbohydrate samples with window-independent external ids (open trailing basal segments are withheld until a later pump event closes them) and returns them to the app.
+7. The app writes authorized samples to Apple Health, records only the confirmed writes in its duplicate-prevention ledger, and advances its sync watermark from the server-reported effective window.
 8. The app and backend discard raw Tandem events and normalized samples after the response/write path completes.
 
 ## Hosted Routing

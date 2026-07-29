@@ -1,6 +1,6 @@
 # Backend Operations
 
-PumpSync Backend runs the same ASP.NET Core container image for hosted service and self-host/demo distribution, with different configuration.
+PumpSync.backend runs the same ASP.NET Core container image for hosted service and self-host/demo distribution, with different configuration.
 
 ## Hosted Mode
 
@@ -19,13 +19,14 @@ Hosted PumpSync runs on Azure Container Apps with Azure Table Storage.
 
 - Resource group.
 - Azure Container Apps managed environment.
-- Backend container app.
+- Backend container app (with HTTP liveness/readiness probes against `/health`).
 - User-assigned managed identity.
 - Key Vault.
-- App Configuration store.
 - Application Insights and Log Analytics.
 - Storage account and Table Storage tables.
 - Optional managed identity role assignments.
+
+An App Configuration store from an earlier iteration is no longer part of the template; nothing reads or writes it, so any live instance can be deleted.
 
 Build the templates:
 
@@ -40,20 +41,16 @@ Deploy with the GitHub `Deploy Backend` workflow. The workflow restores, builds,
 
 | Image use | Registry | Visibility | Notes |
 | --- | --- | --- | --- |
-| Hosted production/nonprod API | GitHub Container Registry | Private | Published as `ghcr.io/eslutz/pumpsync-backend:latest` for Container Apps runtime pulls, with commit SHA tags also published for traceability. |
-| Self-host/demo distribution image | GitHub Container Registry | Public | Published as `ghcr.io/eslutz/pumpsync-backend-self-hosted:latest` for Docker Compose and demo deployments. |
+| Hosted production/nonprod API | GitHub Container Registry | Private | `ghcr.io/eslutz/pumpsync-backend`. The deploy workflow deploys the immutable commit-SHA tag to Container Apps and also pushes floating `nonprod-latest`/`prod-latest` tags; a bare `latest` is pushed only on prod deploys. |
+| Self-host/demo distribution image | GitHub Container Registry | Public | `ghcr.io/eslutz/pumpsync-backend-self-hosted`, published by the `Publish Self-Host Image` workflow (SHA + `latest`) on every backend change that lands on `main`. Used by Docker self-hosters and the demo Container App. |
 
 The iOS app does not choose a registry. It only stores a backend base URL.
 
 ## Hosted Environment Validation
 
-Public docs intentionally avoid listing live hosted backend endpoint values. Use the `Deploy Backend` workflow output, Azure Container Apps configuration, App Configuration, or trusted operator notes to retrieve the current hosted base URL.
+Public docs intentionally avoid listing live hosted backend endpoint values. Use the `Deploy Backend` workflow output, Azure Container Apps configuration, or trusted operator notes to retrieve the current hosted base URL.
 
-Current hosted image recorded in backend docs:
-
-```text
-ghcr.io/eslutz/pumpsync-backend:latest
-```
+The Container App runs the commit-SHA image tag printed by the deploy workflow, not `:latest`.
 
 Smoke test:
 

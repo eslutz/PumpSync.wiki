@@ -25,6 +25,10 @@ PumpSync does not read unrelated Apple Health data and does not use HealthKit da
 
 Sign in with Apple is intentionally not part of the current access flow.
 
+Service tokens are 12-hour JWTs stored in the device Keychain; the app silently creates a new session when one expires. Rotating a self-hosted backend's signing key therefore invalidates outstanding sessions only until the app next reconnects.
+
+The backend reports its data source on the wire — capabilities and session responses carry `dataSourceMode` (`tandemSource` or `syntheticDemo`) — and the app labels a demo backend's connection status accordingly, so synthetic data cannot silently masquerade as pump data.
+
 ## Backend Modes
 
 The backend uses ASP.NET Core configuration binding. Environment variables use double underscores.
@@ -60,3 +64,4 @@ Main routes:
 - The iOS app discards raw and normalized Tandem payloads after Apple Health confirms the write.
 - Hosted backend storage is limited to operational state such as subscription entitlements, installation lookups, sync attempts, rate-limit buckets, App Store notification idempotency keys, and data-deletion audit rows.
 - Self-host SQLite stores the same operational state in the self-hosted database.
+- Sync attempts and rate-limit buckets accumulate until a data-deletion request removes the user's rows; there is no automatic time-based cleanup.

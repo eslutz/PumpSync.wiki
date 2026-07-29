@@ -3,7 +3,7 @@
 This page is for contributors setting up PumpSync locally. PumpSync has two code repositories:
 
 - [`eslutz/PumpSync`](https://github.com/eslutz/PumpSync): iOS app, App Store/TestFlight metadata, screenshots, app legal docs, and iOS CI.
-- [`eslutz/PumpSync-Backend`](https://github.com/eslutz/PumpSync-Backend): ASP.NET Core backend API, Docker/Compose self-hosting, Azure Container Apps infrastructure, backend workflows, data deletion tooling, and hosted/demo operations.
+- [`eslutz/PumpSync-Backend`](https://github.com/eslutz/PumpSync-Backend): PumpSync.backend source repository for the ASP.NET Core backend API, Docker/Compose self-hosting, Azure Container Apps infrastructure, backend workflows, data deletion tooling, and hosted/demo operations.
 
 ## Requirements
 
@@ -32,7 +32,7 @@ git clone https://github.com/eslutz/PumpSync.git
 git clone https://github.com/eslutz/PumpSync-Backend.git
 ```
 
-In the current maintainer workstation, the backend checkout may still be named `PumpSync.demo`; treat that directory as the `PumpSync-Backend` repository when its remote is `https://github.com/eslutz/PumpSync-Backend.git`.
+On maintainer workstations, use `PumpSync.backend` as the local backend checkout name. If an older local checkout still uses the previous demo-era directory name, rename it after confirming its remote is `https://github.com/eslutz/PumpSync-Backend.git`.
 
 ## iOS App Setup
 
@@ -58,18 +58,26 @@ dotnet build PumpSync.Backend.slnx
 dotnet test PumpSync.Backend.slnx
 ```
 
-Run the API directly:
+Run the API directly (a bare `dotnet run` fails startup validation — the signing key is required and the default `Hosted` mode expects Azure storage):
 
 ```sh
-ASPNETCORE_URLS=http://localhost:8080 dotnet run --project src/PumpSync.Api/PumpSync.Api.csproj
+PumpSync__BackendMode=SelfHosted \
+PumpSync__DataSourceMode=SyntheticDemo \
+PumpSync__StorageProvider=Sqlite \
+SqliteStorage__DatabasePath=./pumpsync.db \
+PumpSync__ServiceTokenSigningKey=$(openssl rand -base64 32) \
+ASPNETCORE_URLS=http://localhost:8080 \
+dotnet run --project src/PumpSync.Api/PumpSync.Api.csproj
 curl http://localhost:8080/api/v1/capabilities
 curl http://localhost:8080/health
 ```
 
-Run the synthetic demo container:
+Run the synthetic demo container (the placeholder signing key in `.env.example` must be replaced — the backend refuses to start with it):
 
 ```sh
 cp .env.example .env
+sed -i.bak "s#^PumpSync__ServiceTokenSigningKey=.*#PumpSync__ServiceTokenSigningKey=$(openssl rand -base64 32)#" .env
+rm .env.bak
 docker compose up --build
 curl http://localhost:8080/api/v1/capabilities
 curl http://localhost:8080/health
@@ -92,4 +100,4 @@ Public docs intentionally avoid listing live hosted backend endpoint values. Use
 - [[Testing and Verification|Testing-and-Verification]]
 - [[Self-Hosting and Demo|Self-Hosting-and-Demo]]
 - [`PumpSync/README.md`](https://github.com/eslutz/PumpSync/blob/main/README.md)
-- [`PumpSync-Backend/README.md`](https://github.com/eslutz/PumpSync-Backend/blob/main/README.md)
+- [`PumpSync.backend README`](https://github.com/eslutz/PumpSync-Backend/blob/main/README.md)
