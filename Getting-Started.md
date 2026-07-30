@@ -98,6 +98,7 @@ Public docs intentionally avoid listing live hosted backend endpoint values. Use
 
 - [[Architecture|Architecture]]
 - [[Testing and Verification|Testing-and-Verification]]
-- [[Self-Hosting and Demo|Self-Hosting-and-Demo]]
+- [[Self-Hosting|Self-Hosting]]
+- [[Demo Mode|Demo-Mode]]
 - [`PumpSync/README.md`](https://github.com/eslutz/PumpSync/blob/main/README.md)
 - [`PumpSync.backend README`](https://github.com/eslutz/PumpSync-Backend/blob/main/README.md)

@@ -6,7 +6,8 @@
 - [Getting Started](Getting-Started)
 - [Features and Modes](Features-and-Modes)
 - [Architecture](Architecture)
-- [Self-Hosting and Demo](Self-Hosting-and-Demo)
+- [Self-Hosting](Self-Hosting)
+- [Demo Mode](Demo-Mode)
 
 **Operations**
 - [Backend Operations](Backend-Operations)
