@@ -50,6 +50,8 @@ Hosted backend storage includes operational state:
 
 Self-host SQLite stores the same operational state in the configured self-host database.
 
+For the full backend security model — rate limits, forwarded-header trust, transport posture, and retention — see the backend repo's [`docs/security-and-privacy.md`](https://github.com/eslutz/PumpSync-Backend/blob/main/docs/security-and-privacy.md).
+
 ## Account and Data Deletion
 
 Use the public website for user-facing privacy and deletion instructions:

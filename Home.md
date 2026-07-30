@@ -59,6 +59,6 @@ The source repositories remain authoritative for implementation details:
 - [`PumpSync/AGENTS.md`](https://github.com/eslutz/PumpSync/blob/main/AGENTS.md) - iOS maintainer and agent workflow policy.
 - [`PumpSync/project.yml`](https://github.com/eslutz/PumpSync/blob/main/project.yml) - XcodeGen source of truth for schemes, configurations, API base URLs, entitlements, and Info.plist values.
 - [`PumpSync/docs/app-store/`](https://github.com/eslutz/PumpSync/tree/main/docs/app-store) - App Store evidence, accessibility answers, and screenshot support.
-- [`PumpSync/docs/legal/`](https://github.com/eslutz/PumpSync/tree/main/docs/legal) - privacy policy, terms, data deletion request, and App Store privacy notes.
+- [`PumpSync/docs/legal/`](https://github.com/eslutz/PumpSync/tree/main/docs/legal) - pointer to the website's Privacy Policy and Account/Data Deletion pages, plus repo-local Terms of Use and App Store privacy notes.
 - [`PumpSync.backend README`](https://github.com/eslutz/PumpSync-Backend/blob/main/README.md) - backend repository scope, modes, routes, and validation commands.
 - [`PumpSync.backend docs`](https://github.com/eslutz/PumpSync-Backend/tree/main/docs) - Docker self-hosting, Azure Container Apps, synthetic demo, configuration, security/privacy, and data deletion runbooks.

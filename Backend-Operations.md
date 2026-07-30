@@ -97,32 +97,4 @@ The runtime token is stored in Key Vault as `GitHubContainerRegistry--PullToken`
 
 ## Data Deletion Tooling
 
-The data deletion tool is in `tools/PumpSync.DataDeletionRequest`.
-
-Build:
-
-```sh
-dotnet build tools/PumpSync.DataDeletionRequest/PumpSync.DataDeletionRequest.csproj
-```
-
-Hosted dry run:
-
-```sh
-dotnet run --project tools/PumpSync.DataDeletionRequest -- \
-  --installation-id <installation-id> \
-  --environment nonprod
-```
-
-Hosted execute:
-
-```sh
-DataDeletion__AuditHashSalt=<salt> \
-dotnet run --project tools/PumpSync.DataDeletionRequest -- \
-  --installation-id <installation-id> \
-  --environment nonprod \
-  --execute
-```
-
-Use `--environment prod` for production. Configure Azure storage with `AzureStorage__AccountName` plus Azure CLI/managed identity credentials, or with `AzureStorage__ConnectionString`.
-
-Self-host execution uses SQLite configuration and should only run after backing up the SQLite database.
+`tools/PumpSync.DataDeletionRequest` is the operator CLI for hosted and self-host data deletion requests. For the build/dry-run/execute commands, see the backend repo's [`docs/data-deletion.md`](https://github.com/eslutz/PumpSync-Backend/blob/main/docs/data-deletion.md).
