@@ -28,27 +28,16 @@ Background task identifiers and `UIBackgroundModes=processing` are app configura
 
 ## Privacy Model
 
-PumpSync is designed to minimize server-side storage of health data and credentials.
+The [Privacy Policy](https://pumpsync.ericslutz.dev/privacy/) on the website is the canonical statement of what PumpSync handles, stores, retains, and deletes. Do not restate it here — this section covers implementation details only.
 
-- Tandem credentials are stored only by the iOS app in Keychain with device-only accessibility.
-- Tandem credentials are sent to the configured backend only inside an active HTTPS sync request.
-- The backend does not persist Tandem username, password, Tandem session cookies, Tandem access tokens, raw Tandem events, or normalized Tandem samples.
-- The app writes Tandem insulin and carbohydrate samples to Apple Health after permission is granted, then discards returned payloads after the write completes.
-- Duplicate prevention uses a local rolling HMAC external-ID ledger.
-- Tandem credentials are not synced through iCloud in v1; each device must be configured separately.
+- Credentials are held in the iOS Keychain with device-only accessibility; they are never written to backend durable storage.
+- Credential transmission is scoped to a single in-flight HTTPS sync request, whether the sync was started manually, on app open, or by the daily background task.
+- Duplicate prevention uses a local rolling HMAC external-ID ledger keyed on the sample external ID.
+- Keychain items are not synced through iCloud in v1, so each device is configured separately.
 
 ## Backend Storage
 
-Hosted backend storage includes operational state:
-
-- App Store subscription entitlement state.
-- App installation mappings needed to issue PumpSync service tokens.
-- Rate-limit events.
-- Sync attempt metadata.
-- Idempotency records for non-credential endpoints.
-- Redacted operational audit events.
-
-Self-host SQLite stores the same operational state in the configured self-host database.
+The website's [Backend storage](https://pumpsync.ericslutz.dev/privacy/) section is the canonical inventory of what the hosted backend keeps. Self-host SQLite stores the same operational state in the configured self-host database.
 
 For the full backend security model — rate limits, forwarded-header trust, transport posture, and retention — see the backend repo's [`docs/security-and-privacy.md`](https://github.com/eslutz/PumpSync-Backend/blob/main/docs/security-and-privacy.md).
 
@@ -67,4 +56,4 @@ Implementation references:
 
 ## Medical Disclaimer
 
-PumpSync is not a medical device and does not provide medical advice, diagnosis, treatment, or dosing recommendations. Users should verify health data and follow guidance from qualified healthcare professionals.
+The medical disclaimer is published on the website and rendered on every page there. See the [Privacy Policy](https://pumpsync.ericslutz.dev/privacy/) and [Terms of Use](https://pumpsync.ericslutz.dev/terms/); do not maintain a copy of that wording here.

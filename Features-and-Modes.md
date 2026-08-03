@@ -10,7 +10,8 @@ PumpSync has one iOS app and one backend API that supports hosted service, real 
 - Uses local sync metadata and a rolling external-ID ledger to avoid duplicate Apple Health samples.
 - Lets users choose PumpSync Hosted through StoreKit or enter a self-hosted backend URL.
 - Provides settings, sync, privacy/data handling, diagnostics, and support surfaces.
-- Uses background processing configuration for daily sync work.
+- Lets users start a sync manually at any time.
+- Refreshes automatically when the app opens after initial setup, and uses background processing configuration for daily sync work.
 - Supports App Intents shortcuts for PumpSync flows.
 
 PumpSync does not read unrelated Apple Health data and does not use HealthKit data for advertising, marketing, or data mining.
@@ -59,9 +60,9 @@ Main routes:
 
 ## Data Handling
 
-- Tandem credentials remain on device except during active validate or sync requests.
-- The backend does not persist Tandem username, password, Tandem session cookies, Tandem access tokens, raw Tandem events, or normalized Tandem samples.
+The [Privacy Policy](https://pumpsync.ericslutz.dev/privacy/) is the canonical statement of what is handled, stored, and retained. Implementation notes:
+
+- Credential-bearing requests are limited to the validate and sync endpoints; nothing credential-bearing is written to durable storage.
 - The iOS app discards raw and normalized Tandem payloads after Apple Health confirms the write.
-- Hosted backend storage is limited to operational state such as subscription entitlements, installation lookups, sync attempts, rate-limit buckets, App Store notification idempotency keys, and data-deletion audit rows.
-- Self-host SQLite stores the same operational state in the self-hosted database.
+- Hosted and self-host deployments persist the same operational tables; self-host uses SQLite in the configured database.
 - Sync attempts and rate-limit buckets accumulate until a data-deletion request removes the user's rows; there is no automatic time-based cleanup.
