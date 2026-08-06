@@ -6,7 +6,7 @@ PumpSync's App Store and legal assets live in the iOS repository. Backend privac
 
 Current App Store evidence lives in [`PumpSync/docs/app-store/`](https://github.com/eslutz/PumpSync/tree/main/docs/app-store):
 
-- `pumpsync-hosted-subscription-review.jpg`: current subscription review image for the PumpSync Hosted auto-renewable subscription in App Store Connect.
+- `pumpsync-subscription-review.jpg`: current subscription review image for the PumpSync auto-renewable subscription in App Store Connect.
 - `hosted-services-subscription-image.png`: earlier hosted-service subscription image retained for reference.
 - `accessibility.md`: App Store accessibility label answers, common task matrix, and manual validation checklist for iPhone and iPad.
 

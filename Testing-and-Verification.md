@@ -33,7 +33,7 @@ Current unit/UI coverage includes:
 - Backend session storage.
 - Diagnostics log storage.
 - Health access behavior.
-- Hosted subscription presentation.
+- PumpSync subscription presentation.
 - Initial import range logic.
 - JSON codec behavior.
 - Native diagnostics storage.
@@ -124,7 +124,7 @@ curl --silent --output /tmp/status.json --write-out '%{http_code}' https://demo.
 
 Automated tests do not replace real flow checks. For user-facing changes, verify the relevant path:
 
-- Hosted subscription purchase/restore in the correct StoreKit environment.
+- PumpSync subscription purchase/restore in the correct StoreKit environment.
 - Self-host URL entry and session creation.
 - Tandem credential save, validate, and delete.
 - HealthKit permission request and Apple Health writes.

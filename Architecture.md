@@ -1,6 +1,6 @@
 # Architecture
 
-PumpSync is split across a frontend-only iOS repository and a backend-only ASP.NET Core repository. The iOS app owns Apple-platform behavior and App Store assets. The backend owns service tokens, Tandem Source integration, sample normalization, hosted subscription verification, self-hosting, demo mode, storage, and deployment.
+PumpSync is split across a frontend-only iOS repository and a backend-only ASP.NET Core repository. The iOS app owns Apple-platform behavior and App Store assets. The backend owns service tokens, Tandem Source integration, sample normalization, subscription verification, self-hosting, demo mode, storage, and deployment.
 
 ## Repository Boundary
 
@@ -33,7 +33,7 @@ The app uses:
 
 - SwiftUI for UI.
 - HealthKit for insulin and carbohydrate writes.
-- StoreKit for PumpSync Hosted subscription purchase and restore.
+- StoreKit for PumpSync subscription purchase and restore.
 - Keychain for Tandem credentials.
 - BackgroundTasks for daily sync scheduling.
 - MetricKit, OSLog, and local diagnostics for support-safe diagnostics.
@@ -63,7 +63,7 @@ Hosted service, self-hosting, and synthetic demo use the same API contracts and 
 
 ## Sync Flow
 
-1. The app obtains a PumpSync service token through hosted subscription session creation or self-host session creation.
+1. The app obtains a PumpSync service token through subscription session creation or self-host session creation.
 2. The user saves Tandem credentials in the iOS Keychain.
 3. During validate or sync, the app sends Tandem credentials — plus the device's IANA time zone, which the backend uses to anchor Tandem's pump-local timestamps — to the configured backend over HTTPS.
 4. The backend authenticates with Tandem Source, or with the synthetic demo authenticator in demo mode.

@@ -1,6 +1,6 @@
 # PumpSync
 
-PumpSync is an iOS app and backend service that syncs Tandem Source insulin and carbohydrate data into Apple Health when the user starts a sync and, after initial setup, automatically when the app opens and during daily background updates. The project goal is a privacy-minimizing data portability tool with two backend access paths: PumpSync Hosted through an App Store subscription, or a user-managed self-hosted backend.
+PumpSync is an iOS app and backend service that syncs Tandem Source insulin and carbohydrate data into Apple Health when the user starts a sync and, after initial setup, automatically when the app opens and during daily background updates. The project goal is a privacy-minimizing data portability tool with two backend access paths: PumpSync through an App Store subscription, or a user-managed self-hosted backend.
 
 The iOS app lives in [`eslutz/PumpSync`](https://github.com/eslutz/PumpSync). The backend source of truth is PumpSync.backend, currently published as [`eslutz/PumpSync-Backend`](https://github.com/eslutz/PumpSync-Backend). This wiki is the shared project documentation hub for both repositories.
 
@@ -19,7 +19,7 @@ The iOS app lives in [`eslutz/PumpSync`](https://github.com/eslutz/PumpSync). Th
 PumpSync supports:
 
 - Tandem credential capture and validation from the iOS app.
-- Hosted service access through the PumpSync Hosted auto-renewable subscription.
+- Hosted service access through the PumpSync auto-renewable subscription.
 - Self-hosted access through a user-entered backend base URL.
 - Synthetic demo/App Review mode through the backend's `SyntheticDemo` data source.
 - Syncing Tandem insulin and carbohydrate samples into Apple Health after HealthKit permission is granted.

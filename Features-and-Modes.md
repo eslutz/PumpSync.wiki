@@ -8,7 +8,7 @@ PumpSync has one iOS app and one backend API that supports hosted service, real 
 - Validates Tandem credentials through the configured backend.
 - Writes Tandem insulin and carbohydrate samples to Apple Health after the user grants HealthKit permission.
 - Uses local sync metadata and a rolling external-ID ledger to avoid duplicate Apple Health samples.
-- Lets users choose PumpSync Hosted through StoreKit or enter a self-hosted backend URL.
+- Lets users choose PumpSync through StoreKit or enter a self-hosted backend URL.
 - Provides settings, sync, privacy/data handling, diagnostics, and support surfaces.
 - Lets users start a sync manually at any time.
 - Refreshes automatically when the app opens after initial setup, and uses background processing configuration for daily sync work.
@@ -20,7 +20,7 @@ PumpSync does not read unrelated Apple Health data and does not use HealthKit da
 
 | Mode | User experience | Backend behavior | Storage |
 | --- | --- | --- | --- |
-| PumpSync Hosted | User subscribes or restores the PumpSync Hosted auto-renewable subscription in the iOS app. | Backend validates the signed App Store transaction and issues a short-lived PumpSync service token. | Azure Table Storage for hosted operational state. |
+| PumpSync | User subscribes or restores the PumpSync auto-renewable subscription in the iOS app. | Backend validates the signed App Store transaction and issues a short-lived PumpSync service token. | Azure Table Storage for hosted operational state. |
 | Self-hosted | User enters their own backend base URL in app settings. | Backend deployed in `SelfHosted` mode issues a service token without App Store subscription verification. | SQLite by default. |
 | Synthetic demo/App Review | User enters the public demo backend URL and demo Tandem credentials. | Backend runs `SelfHosted` + `SyntheticDemo`; no Tandem network calls are made. | SQLite by default. |
 
