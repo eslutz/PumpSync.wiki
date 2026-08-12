@@ -1,6 +1,6 @@
 # PumpSync
 
-PumpSync is an iOS app and backend service that syncs Tandem Source insulin and carbohydrate data into Apple Health when the user starts a sync and, after initial setup, automatically when the app opens and during daily background updates. The project goal is a privacy-minimizing data portability tool with two backend access paths: PumpSync through an App Store subscription, or a user-managed self-hosted backend.
+PumpSync is an iOS app and backend service that syncs Tandem Source insulin and carbohydrate data into Apple Health when the user starts a sync and, after initial setup, automatically when the app opens and during iOS background refresh opportunities. PumpSync targets data that is less than four hours old, but iOS may delay background work. The project goal is a privacy-minimizing data portability tool with two backend access paths: PumpSync through an App Store subscription, or a user-managed self-hosted backend.
 
 The iOS app lives in [`eslutz/PumpSync`](https://github.com/eslutz/PumpSync). The backend source of truth is PumpSync.backend, currently published as [`eslutz/PumpSync-Backend`](https://github.com/eslutz/PumpSync-Backend). This wiki is the shared project documentation hub for both repositories.
 
@@ -24,7 +24,7 @@ PumpSync supports:
 - Synthetic demo/App Review mode through the backend's `SyntheticDemo` data source.
 - Syncing Tandem insulin and carbohydrate samples into Apple Health after HealthKit permission is granted.
 - Local duplicate prevention through a rolling external-ID ledger.
-- Background processing configuration for daily sync work.
+- Background refresh configuration targeting data that is less than four hours old when iOS grants background time.
 - Privacy, terms, data deletion, accessibility, and App Store submission evidence in the iOS repository.
 - ASP.NET Core backend deployment as a container image for Azure Container Apps or any Docker host.
 - Hosted production/nonprod images in private GitHub Container Registry and public self-host/demo images in GitHub Container Registry.

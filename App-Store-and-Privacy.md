@@ -31,7 +31,7 @@ Background task identifiers and `UIBackgroundModes=processing` are app configura
 The [Privacy Policy](https://pumpsync.ericslutz.dev/privacy/) on the website is the canonical statement of what PumpSync handles, stores, retains, and deletes. Do not restate it here — this section covers implementation details only.
 
 - Credentials are held in the iOS Keychain with device-only accessibility; they are never written to backend durable storage.
-- Credential transmission is scoped to a single in-flight HTTPS sync request, whether the sync was started manually, on app open, or by the daily background task.
+- Credential transmission is scoped to a single in-flight HTTPS sync request, whether the sync was started manually, on app open, or by an iOS background refresh opportunity.
 - Duplicate prevention uses a local rolling HMAC external-ID ledger keyed on the sample external ID.
 - Keychain items are not synced through iCloud in v1, so each device is configured separately.
 
