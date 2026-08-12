@@ -11,7 +11,7 @@ PumpSync has one iOS app and one backend API that supports hosted service, real 
 - Lets users choose PumpSync through StoreKit or enter a self-hosted backend URL.
 - Provides settings, sync, privacy/data handling, diagnostics, and support surfaces.
 - Lets users start a sync manually at any time.
-- Refreshes automatically when the app opens after initial setup and uses iOS background refresh opportunities to target data that is less than four hours old. iOS controls when background work runs, so the app also provides a manual sync action and shows the last successful sync time.
+- Checks for any pump data not yet synced when the app opens after initial setup and during iOS background refresh opportunities. PumpSync aims to keep Apple Health less than four hours behind, but iOS controls when background work runs; the app also provides a manual sync action and shows the last successful sync time.
 - Supports App Intents shortcuts for PumpSync flows.
 
 PumpSync does not read unrelated Apple Health data and does not use HealthKit data for advertising, marketing, or data mining.
