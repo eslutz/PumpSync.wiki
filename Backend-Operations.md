@@ -41,8 +41,8 @@ Deploy with the GitHub `Deploy Backend` workflow. The workflow restores, builds,
 
 | Image use | Registry | Visibility | Notes |
 | --- | --- | --- | --- |
-| Hosted production/nonprod API | GitHub Container Registry | Private | `ghcr.io/eslutz/pumpsync-backend`. The deploy workflow deploys the immutable commit-SHA tag to Container Apps and also pushes floating `nonprod-latest`/`prod-latest` tags; a bare `latest` is pushed only on prod deploys. |
-| Self-host/demo distribution image | GitHub Container Registry | Public | `ghcr.io/eslutz/pumpsync-backend-self-hosted`, published by the `Publish Self-Host Image` workflow (SHA + `latest`) on every backend change that lands on `main`. Used by Docker self-hosters and the demo Container App. |
+| Hosted production/nonprod API | GitHub Container Registry | Private | `ghcr.io/eslutz/pumpsync-backend`. Nonprod publishes SHA + `nonprod-latest`; a production workflow run from a matching stable Git tag also publishes the numeric SemVer tag, `prod-latest`, and `latest`. |
+| Self-host/demo distribution image | GitHub Container Registry | Public | `ghcr.io/eslutz/pumpsync-backend-self-hosted`. Every `main` build publishes its SHA; a matching stable Git tag also publishes the numeric SemVer tag and moves `latest`. Used by Docker self-hosters and the demo Container App. |
 
 The iOS app does not choose a registry. It only stores a backend base URL.
 
@@ -50,7 +50,7 @@ The iOS app does not choose a registry. It only stores a backend base URL.
 
 Public docs intentionally avoid listing live hosted backend endpoint values. Use the `Deploy Backend` workflow output, Azure Container Apps configuration, or trusted operator notes to retrieve the current hosted base URL.
 
-The Container App runs the commit-SHA image tag printed by the deploy workflow, not `:latest`.
+Container Apps run the commit-SHA image tag printed by the deploy workflow, not a floating or numeric alias. See [[Versioning and Releases|Versioning-and-Releases]] for the component version contract.
 
 Smoke test:
 
@@ -75,13 +75,13 @@ Current demo Container App recorded in backend docs:
 ca-pumpsync-demo-api
 ```
 
-Current demo image recorded in backend docs:
+The demo image recorded in backend deployment output must be an immutable released commit-SHA reference:
 
 ```text
-ghcr.io/eslutz/pumpsync-backend-self-hosted:latest
+ghcr.io/eslutz/pumpsync-backend-self-hosted:<released-commit-sha>
 ```
 
-The demo Container App pulls the public self-host/demo GHCR image without registry credentials.
+The demo Container App pulls the public self-host/demo GHCR image without registry credentials and is redeployed explicitly for each stable backend release.
 
 ## Private GHCR Pull Token
 

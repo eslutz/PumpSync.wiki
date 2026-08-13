@@ -11,6 +11,7 @@
 
 **Operations**
 - [Backend Operations](Backend-Operations)
+- [Versioning and Releases](Versioning-and-Releases)
 - [Testing and Verification](Testing-and-Verification)
 - [App Store and Privacy](App-Store-and-Privacy)
 - [Contributing](Contributing)

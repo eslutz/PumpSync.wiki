@@ -74,7 +74,7 @@ If your proxy forwards the real client IP via `X-Forwarded-For` (all three above
 
 - **Persistence:** operational state (never credentials, tokens, or health samples) lives in `data/pumpsync.db`. Back it up before host or volume changes.
 - **Permissions:** the container runs as non-root UID `1654`; on Linux, `./data` must be writable by that UID (`chown 1654:1654 data`).
-- **Upgrades:** stop the container, back up `data/pumpsync.db`, pull the new image (or `git pull` for source builds), start again, and re-run the capabilities smoke test. The image is republished on every backend change that lands on `main`.
+- **Upgrades:** stop the container, back up `data/pumpsync.db`, pull the new stable `latest` image or an explicit numeric SemVer tag (or `git pull` for source builds), start again, and re-run the capabilities smoke test. `latest` moves only for stable backend releases; unreleased builds are available by commit-SHA tag.
 - **Key rotation:** changing `PumpSync__ServiceTokenSigningKey` invalidates outstanding app sessions; the app reconnects on its next use.
 - **Data deletion:** the backend repo's [`docs/data-deletion.md`](https://github.com/eslutz/PumpSync-Backend/blob/main/docs/data-deletion.md) covers removing an installation's rows from your SQLite database.
 

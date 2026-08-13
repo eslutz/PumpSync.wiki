@@ -38,6 +38,7 @@ PumpSync supports:
 - [[Self-Hosting|Self-Hosting]]
 - [[Demo Mode|Demo-Mode]]
 - [[Backend Operations|Backend-Operations]]
+- [[Versioning and Releases|Versioning-and-Releases]]
 - [[Testing and Verification|Testing-and-Verification]]
 - [[App Store and Privacy|App-Store-and-Privacy]]
 - [[Privacy Policy|Privacy-Policy]]
