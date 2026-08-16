@@ -63,14 +63,15 @@ Hosted service, self-hosting, and synthetic demo use the same API contracts and 
 
 ## Sync Flow
 
-1. The app obtains a PumpSync service token through subscription session creation or self-host session creation.
-2. The user saves Tandem credentials in the iOS Keychain.
-3. During validate or sync, the app sends Tandem credentials — plus the device's IANA time zone, which the backend uses to anchor Tandem's pump-local timestamps — to the configured backend over HTTPS.
-4. The backend authenticates with Tandem Source, or with the synthetic demo authenticator in demo mode.
-5. The backend clamps the requested history window to Tandem's ~14-day availability boundary and reports the effective window in the response; the app surfaces a data-gap notice when the clamp discarded part of the requested range.
-6. The backend normalizes Tandem pump events into insulin and carbohydrate samples with window-independent external ids (open trailing basal segments are withheld until a later pump event closes them) and returns them to the app.
-7. The app writes authorized samples to Apple Health, records only the confirmed writes in its duplicate-prevention ledger, and advances its sync watermark from the server-reported effective window.
-8. The app and backend discard raw Tandem events and normalized samples after the response/write path completes.
+1. The app requests a short-lived session challenge and enrolls a device proof: App Attest for hosted mode, or a Secure Enclave P-256 signature for self-hosted mode.
+2. The backend issues a one-hour access token and rotating refresh credential. The plaintext refresh credential remains in the iOS Keychain; the backend stores only a verifier and public-key/replay state.
+3. The user saves Tandem credentials in the iOS Keychain.
+4. During validate or sync, the app sends Tandem credentials — plus the device's IANA time zone, which the backend uses to anchor Tandem's pump-local timestamps — to the configured backend over HTTPS.
+5. The backend validates the active session family and authenticates with Tandem Source, or with the synthetic demo authenticator in demo mode.
+6. The backend clamps the requested history window to Tandem's ~14-day availability boundary and reports the effective window in the response; the app surfaces a data-gap notice when the clamp discarded part of the requested range.
+7. The backend normalizes Tandem pump events into insulin and carbohydrate samples with window-independent external ids (open trailing basal segments are withheld until a later pump event closes them) and returns them to the app.
+8. The app writes authorized samples to Apple Health, records only the confirmed writes in its duplicate-prevention ledger, and advances its sync watermark from the server-reported effective window.
+9. The app and backend discard raw Tandem events and normalized samples after the response/write path completes.
 
 ## Hosted Routing
 
@@ -93,6 +94,7 @@ Hosted mode uses Azure Table Storage for operational state:
 - Sync attempts.
 - Rate-limit buckets.
 - App Store notification idempotency.
+- Renewable device sessions: refresh-token verifiers, device public keys, counters, expiries, and revocation state.
 - Redacted audit/data-deletion events.
 
 Self-host and demo mode use SQLite by default. Self-host users are responsible for backing up and protecting their SQLite database and TLS/reverse-proxy credentials.

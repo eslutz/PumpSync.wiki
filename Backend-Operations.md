@@ -37,6 +37,8 @@ az bicep build --file infra/bicep/main.subscription.bicep
 
 Deploy with the GitHub `Deploy Backend` workflow. The workflow restores, builds, tests, builds and pushes the Docker image to GitHub Container Registry, deploys Bicep with that image, runs smoke tests, and prints the hosted API base URL and App Store Server Notification URL.
 
+Renewable authentication uses protocol 2 exclusively. PumpSync-hosted mode enrolls with App Attest, self-hosted mode enrolls with a Secure Enclave P-256 key, and both modes rotate device-bound refresh credentials. Exact configuration, Key Vault bootstrap, Application Insights queries, and deployment checks live in the backend repository's [`docs/authentication-operations.md`](https://github.com/eslutz/PumpSync-Backend/blob/main/docs/authentication-operations.md).
+
 ## Image Registry Policy
 
 | Image use | Registry | Visibility | Notes |

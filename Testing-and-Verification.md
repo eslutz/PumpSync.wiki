@@ -31,6 +31,8 @@ Current unit/UI coverage includes:
 
 - Auth service behavior.
 - Backend session storage.
+- Cross-platform canonical proof-payload vectors.
+- App Attest assertion validation, Secure Enclave signature validation, refresh rotation/replay handling, and active-session-family enforcement.
 - Diagnostics log storage.
 - Health access behavior.
 - PumpSync subscription presentation.
@@ -126,6 +128,7 @@ Automated tests do not replace real flow checks. For user-facing changes, verify
 
 - PumpSync subscription purchase/restore in the correct StoreKit environment.
 - Self-host URL entry and session creation.
+- Background renewal without StoreKit, followed by an iOS-scheduled background sync and Azure request/log confirmation.
 - Tandem credential save, validate, and delete.
 - HealthKit permission request and Apple Health writes.
 - Sync status, error, support, privacy, and settings copy.

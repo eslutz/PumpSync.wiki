@@ -20,13 +20,13 @@ PumpSync does not read unrelated Apple Health data and does not use HealthKit da
 
 | Mode | User experience | Backend behavior | Storage |
 | --- | --- | --- | --- |
-| PumpSync | User subscribes or restores the PumpSync auto-renewable subscription in the iOS app. | Backend validates the signed App Store transaction and issues a short-lived PumpSync service token. | Azure Table Storage for hosted operational state. |
-| Self-hosted | User enters their own backend base URL in app settings. | Backend deployed in `SelfHosted` mode issues a service token without App Store subscription verification. | SQLite by default. |
+| PumpSync | User subscribes or restores the PumpSync auto-renewable subscription in the iOS app. | Backend validates the signed App Store transaction and Apple App Attest proof, then issues a renewable device-bound session. | Azure Table Storage for hosted operational state. |
+| Self-hosted | User enters their own backend base URL in app settings. | Backend verifies a signature from an on-device Secure Enclave P-256 key; it has no App Store or Apple authentication dependency. | SQLite by default. |
 | Synthetic demo/App Review | User enters the public demo backend URL and demo Tandem credentials. | Backend runs `SelfHosted` + `SyntheticDemo`; no Tandem network calls are made. | SQLite by default. |
 
 Sign in with Apple is intentionally not part of the current access flow.
 
-Service tokens are 12-hour JWTs stored in the device Keychain; the app silently creates a new session when one expires. Rotating a self-hosted backend's signing key therefore invalidates outstanding sessions only until the app next reconnects.
+Build 6 uses one-hour JWT access tokens plus a rotating refresh credential stored in the device Keychain. Refresh credentials have a 30-day idle and 90-day absolute lifetime. Background sync renews through the device-bound proof without StoreKit; foreground recovery can repair hosted entitlement state through StoreKit when renewal is unavailable. Rotating either backend security key invalidates the affected sessions until the app reconnects in the foreground.
 
 The backend reports its data source on the wire — capabilities and session responses carry `dataSourceMode` (`tandemSource` or `syntheticDemo`) — and the app labels a demo backend's connection status accordingly, so synthetic data cannot silently masquerade as pump data.
 
@@ -49,6 +49,8 @@ Hosted, demo, and self-host app-entered URLs include `/api`. PumpSync appends `/
 Main routes:
 
 - `GET /api/v1/capabilities`
+- `POST /api/v1/session/challenge`
+- `POST /api/v1/session/refresh`
 - `POST /api/v1/subscription/session`
 - `POST /api/v1/self-host/session`
 - `POST /api/v1/app-store/notifications`
@@ -56,7 +58,7 @@ Main routes:
 - `POST /api/v1/tandem/credentials/validate`
 - `POST /api/v1/sync/tandem`
 
-`status`, `tandem/credentials/validate`, and `sync/tandem` require the bearer token returned by `subscription/session` or `self-host/session`.
+`status`, `tandem/credentials/validate`, and `sync/tandem` require a bearer access token whose session family remains active. Session creation and refresh rotate the credential and persist only its backend verifier.
 
 ## Data Handling
 

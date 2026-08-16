@@ -22,7 +22,7 @@ TestFlight and development-signed purchases use Apple's sandbox and do not charg
 
 ## Apple Capabilities
 
-Keep HealthKit enabled for the app. StoreKit access comes from enabling the In-App Purchase capability in Apple Developer and App Store Connect; do not add an In-App Purchase entitlement key to `PumpSync.entitlements`.
+Keep HealthKit and App Attest enabled for the app. StoreKit access comes from enabling the In-App Purchase capability in Apple Developer and App Store Connect; do not add an In-App Purchase entitlement key to `PumpSync.entitlements`. Debug uses the App Attest development environment, while TestFlight and App Store archives use production.
 
 Background task identifiers and `UIBackgroundModes=processing` are app configuration values in `project.yml`, not separate Apple entitlement keys to add for StoreKit.
 
@@ -34,6 +34,7 @@ The [Privacy Policy](https://pumpsync.ericslutz.dev/privacy/) on the website is 
 - Credential transmission is scoped to a single in-flight HTTPS sync request, whether the sync was started manually, on app open, or by an iOS background refresh opportunity.
 - Duplicate prevention uses a local rolling HMAC external-ID ledger keyed on the sample external ID.
 - Keychain items are not synced through iCloud in v1, so each device is configured separately.
+- Hosted renewable sessions use App Attest; self-hosted renewable sessions use a Secure Enclave P-256 key and have no Apple authentication dependency.
 
 ## Backend Storage
 

@@ -48,7 +48,7 @@ The capabilities response should include `"serviceMode":"selfHosted"` and `"data
 
 ## 3. Expose it safely (physical iPhone)
 
-The container only speaks plain HTTP and only listens on `127.0.0.1:8080` — in self-hosted mode it issues app sessions without authentication, so it must never be directly reachable over plain HTTP from other machines. The PumpSync app also requires `https://` for any address other than `localhost`/`127.0.0.1`/`::1`, so a phone needs HTTPS.
+The container only speaks plain HTTP and only listens on `127.0.0.1:8080`. Self-hosted mode now requires a device-bound Secure Enclave proof, but transport encryption is still required to protect session credentials and Tandem credentials in transit, so the container must never be directly reachable over plain HTTP from other machines. The PumpSync app also requires `https://` for any address other than `localhost`/`127.0.0.1`/`::1`, so a phone needs HTTPS.
 
 - **iOS Simulator on the same machine:** nothing more to do; use `http://localhost:8080/api` in the app.
 - **Physical iPhone:** put a reverse proxy in front of `127.0.0.1:8080` — something that speaks HTTPS to the phone and plain HTTP to the container — then use `https://your-host.example/api`.
@@ -65,7 +65,7 @@ If your proxy forwards the real client IP via `X-Forwarded-For` (all three above
 
 ## 4. Connect the app
 
-1. **Settings → Connection**: set the mode to **Self-hosted**, enter the server URL (including `/api`), tap **Connect**. The app creates a 12-hour session token automatically and renews it as needed.
+1. **Settings → Connection**: set the mode to **Self-hosted**, enter the server URL (including `/api`), tap **Connect**. The app enrolls a Secure Enclave P-256 key and creates a renewable session. Self-hosted authentication does not contact or depend on Apple.
 2. **Settings → Tandem Account**: enter your real Tandem username, password, and region, then **Save Credentials**. The backend validates them against Tandem Source and never stores them — they live only in your device's Keychain.
 3. **Settings → Apple Health**: allow insulin and carbohydrate write access.
 4. **Sync** tab: pick the initial history range and tap **Start Initial Sync**. Tandem Source retains roughly 14 days of history, so that is the maximum lookback.
@@ -75,7 +75,7 @@ If your proxy forwards the real client IP via `X-Forwarded-For` (all three above
 - **Persistence:** operational state (never credentials, tokens, or health samples) lives in `data/pumpsync.db`. Back it up before host or volume changes.
 - **Permissions:** the container runs as non-root UID `1654`; on Linux, `./data` must be writable by that UID (`chown 1654:1654 data`).
 - **Upgrades:** stop the container, back up `data/pumpsync.db`, pull the new stable `latest` image or an explicit numeric SemVer tag (or `git pull` for source builds), start again, and re-run the capabilities smoke test. `latest` moves only for stable backend releases; unreleased builds are available by commit-SHA tag.
-- **Key rotation:** changing `PumpSync__ServiceTokenSigningKey` invalidates outstanding app sessions; the app reconnects on its next use.
+- **Keys:** generate independent random values for `PumpSync__ServiceTokenSigningKey` and `SessionSecurity__MasterKey`. Changing the signing key invalidates access tokens. Changing the session-security key invalidates challenges and refresh credentials; the app must reconnect in the foreground.
 - **Data deletion:** the backend repo's [`docs/data-deletion.md`](https://github.com/eslutz/PumpSync-Backend/blob/main/docs/data-deletion.md) covers removing an installation's rows from your SQLite database.
 
 ## Troubleshooting
