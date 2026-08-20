@@ -20,6 +20,8 @@ The `/api/v1` route is an API compatibility generation, not the backend product 
 
 Successive TestFlight candidates for one intended release keep the same marketing version and increment only the build number. For example, `1.0.0 (2)`, `1.0.0 (3)`, and `1.0.0 (4)` are different candidates for the same eventual App Store release. App Store Connect and the source commit SHA provide candidate traceability; TestFlight builds do not receive Git tags.
 
+Build 7 is the protocol 3 migration candidate for marketing version `1.0.0`; it does not change `MARKETING_VERSION`. Deploy and validate the compatible backend before distributing the build. A Build 7 candidate is not ready for testers until nonproduction capabilities reports protocol `3`, physical-device hosted enrollment and renewal pass, self-hosted Apple independence is confirmed, and the public/App Store privacy disclosures include App Attest receipt and risk-outcome handling.
+
 After Apple accepts the final production build, create `v1.0.0` on that build's exact source commit and publish one GitHub Release. Never move the stable tag. After `1.0.0` is public, any changed app release advances to `1.0.1`, `1.1.0`, or `2.0.0` according to the change.
 
 ## Backend and Container Images

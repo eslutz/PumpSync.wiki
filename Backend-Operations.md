@@ -37,7 +37,9 @@ az bicep build --file infra/bicep/main.subscription.bicep
 
 Deploy with the GitHub `Deploy Backend` workflow. The workflow restores, builds, tests, builds and pushes the Docker image to GitHub Container Registry, deploys Bicep with that image, runs smoke tests, and prints the hosted API base URL and App Store Server Notification URL.
 
-Renewable authentication uses protocol 2 exclusively. PumpSync-hosted mode enrolls with App Attest, self-hosted mode enrolls with a Secure Enclave P-256 key, and both modes rotate device-bound refresh credentials. Exact configuration, Key Vault bootstrap, Application Insights queries, and deployment checks live in the backend repository's [`docs/authentication-operations.md`](https://github.com/eslutz/PumpSync-Backend/blob/main/docs/authentication-operations.md).
+Renewable authentication uses protocol 3 exclusively beginning with Build 7. PumpSync-hosted mode validates request-bound App Attest enrollment, stores the locally validated receipt encrypted, and fails closed when proof or local receipt validation does not pass. The backend may submit stored receipts to Apple's optional risk exchange; that exchange is currently disabled and remains observe-only when enabled, so an exchange outage or non-blocking Apple response does not reject an otherwise valid enrollment. Self-hosted mode enrolls with a Secure Enclave P-256 key and has no Apple dependency; both modes rotate device-bound refresh credentials. Exact configuration, encryption-key bootstrap, receipt-retention cleanup, Application Insights queries, and deployment checks live in the backend repository's [`docs/authentication-operations.md`](https://github.com/eslutz/PumpSync-Backend/blob/main/docs/authentication-operations.md).
+
+Protocol 3 hosted deployment order is strict: deploy and validate the compatible nonproduction backend first, then distribute Build 7. Confirm `/api/v1/capabilities` reports session protocol `3`, complete new-key enrollment and renewal on a physical device, verify receipt assessment and cleanup telemetry without logging receipt or key material, and only then repeat the sequence for production. Do not promote an app build that can silently downgrade hosted access when protocol 3 is unavailable.
 
 ## Image Registry Policy
 
@@ -100,3 +102,5 @@ The runtime token is stored in Key Vault as `GitHubContainerRegistry--PullToken`
 ## Data Deletion Tooling
 
 `tools/PumpSync.DataDeletionRequest` is the operator CLI for hosted and self-host data deletion requests. For the build/dry-run/execute commands, see the backend repo's [`docs/data-deletion.md`](https://github.com/eslutz/PumpSync-Backend/blob/main/docs/data-deletion.md).
+
+Hosted deletion includes the encrypted App Attest receipt and categorical risk outcome associated with the deleted key. Independently of a request, retention cleanup must remove both no later than 30 days after the key becomes inactive. Self-host storage has neither record because self-hosted authentication never uses App Attest.

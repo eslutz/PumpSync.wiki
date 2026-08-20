@@ -65,7 +65,7 @@ If your proxy forwards the real client IP via `X-Forwarded-For` (all three above
 
 ## 4. Connect the app
 
-1. **Settings → Connection**: set the mode to **Self-hosted**, enter the server URL (including `/api`), tap **Connect**. The app enrolls a Secure Enclave P-256 key and creates a renewable session. Self-hosted authentication does not contact or depend on Apple.
+1. **Settings → Connection**: set the mode to **Self-hosted**, enter the server URL (including `/api`), tap **Connect**. The app enrolls a protocol 3 Secure Enclave P-256 key and creates a renewable session. Self-hosted authentication does not contact or depend on Apple, does not submit an App Attest receipt, and does not store an App Attest risk outcome.
 2. **Settings → Tandem Account**: enter your real Tandem username, password, and region, then **Save Credentials**. The backend validates them against Tandem Source and never stores them — they live only in your device's Keychain.
 3. **Settings → Apple Health**: allow insulin and carbohydrate write access.
 4. **Sync** tab: pick the initial history range and tap **Start Initial Sync**. Tandem Source retains roughly 14 days of history, so that is the maximum lookback.

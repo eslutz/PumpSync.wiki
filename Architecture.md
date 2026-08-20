@@ -63,15 +63,17 @@ Hosted service, self-hosting, and synthetic demo use the same API contracts and 
 
 ## Sync Flow
 
-1. The app requests a short-lived session challenge and enrolls a device proof: App Attest for hosted mode, or a Secure Enclave P-256 signature for self-hosted mode.
-2. The backend issues a one-hour access token and rotating refresh credential. The plaintext refresh credential remains in the iOS Keychain; the backend stores only a verifier and public-key/replay state.
-3. The user saves Tandem credentials in the iOS Keychain.
-4. During validate or sync, the app sends Tandem credentials — plus the device's IANA time zone, which the backend uses to anchor Tandem's pump-local timestamps — to the configured backend over HTTPS.
-5. The backend validates the active session family and authenticates with Tandem Source, or with the synthetic demo authenticator in demo mode.
-6. The backend clamps the requested history window to Tandem's ~14-day availability boundary and reports the effective window in the response; the app surfaces a data-gap notice when the clamp discarded part of the requested range.
-7. The backend normalizes Tandem pump events into insulin and carbohydrate samples with window-independent external ids (open trailing basal segments are withheld until a later pump event closes them) and returns them to the app.
-8. The app writes authorized samples to Apple Health, records only the confirmed writes in its duplicate-prevention ledger, and advances its sync watermark from the server-reported effective window.
-9. The app and backend discard raw Tandem events and normalized samples after the response/write path completes.
+1. The app requests a short-lived session challenge and enrolls a protocol 3 device proof: App Attest for hosted mode, or a Secure Enclave P-256 signature for self-hosted mode.
+2. Hosted enrollment binds the App Attest proof to the protocol domain, operation, `/api/v1` path, installation ID, request ID, `issuedAt`, SHA-256 challenge digest, App Attest key ID, and SHA-256 digest of the signed transaction JWS. The backend fails closed if proof, local receipt validation, request binding, or freshness checks do not pass; optional Apple risk assessment remains observe-only.
+3. For a newly attested hosted key, the backend stores the locally validated App Attest receipt encrypted and may submit it to Apple for a categorical risk outcome used only for service security and fraud prevention. The optional Apple risk exchange is currently disabled, is observe-only when enabled, and does not block an otherwise valid session. Self-hosted enrollment uses the Secure Enclave proof and never enters this Apple-dependent path.
+4. The backend issues a one-hour access token and rotating refresh credential. The plaintext refresh credential remains in the iOS Keychain; the backend stores only a verifier and public-key/replay state.
+5. The user saves Tandem credentials in the iOS Keychain.
+6. During validate or sync, the app sends Tandem credentials — plus the device's IANA time zone, which the backend uses to anchor Tandem's pump-local timestamps — to the configured backend over HTTPS.
+7. The backend validates the active session family and authenticates with Tandem Source, or with the synthetic demo authenticator in demo mode.
+8. The backend clamps the requested history window to Tandem's ~14-day availability boundary and reports the effective window in the response; the app surfaces a data-gap notice when the clamp discarded part of the requested range.
+9. The backend normalizes Tandem pump events into insulin and carbohydrate samples with window-independent external ids (open trailing basal segments are withheld until a later pump event closes them) and returns them to the app.
+10. The app writes authorized samples to Apple Health, records only the confirmed writes in its duplicate-prevention ledger, and advances its sync watermark from the server-reported effective window.
+11. The app and backend discard raw Tandem events and normalized samples after the response/write path completes.
 
 ## Hosted Routing
 
@@ -95,6 +97,7 @@ Hosted mode uses Azure Table Storage for operational state:
 - Rate-limit buckets.
 - App Store notification idempotency.
 - Renewable device sessions: refresh-token verifiers, device public keys, counters, expiries, and revocation state.
+- Encrypted App Attest receipts and categorical fraud-risk outcomes for active hosted keys. They are deleted on an applicable data-deletion request and automatically no later than 30 days after the key becomes inactive.
 - Redacted audit/data-deletion events.
 
 Self-host and demo mode use SQLite by default. Self-host users are responsible for backing up and protecting their SQLite database and TLS/reverse-proxy credentials.

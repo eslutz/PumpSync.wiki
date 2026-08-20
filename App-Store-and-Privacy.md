@@ -34,7 +34,23 @@ The [Privacy Policy](https://pumpsync.ericslutz.dev/privacy/) on the website is 
 - Credential transmission is scoped to a single in-flight HTTPS sync request, whether the sync was started manually, on app open, or by an iOS background refresh opportunity.
 - Duplicate prevention uses a local rolling HMAC external-ID ledger keyed on the sample external ID.
 - Keychain items are not synced through iCloud in v1, so each device is configured separately.
-- Hosted renewable sessions use App Attest; self-hosted renewable sessions use a Secure Enclave P-256 key and have no Apple authentication dependency.
+- Hosted renewable sessions use request-bound App Attest and retain encrypted receipts plus categorical risk outcomes for service security and fraud prevention. Receipt validation is required for enrollment; Apple's optional risk exchange is observe-only and never blocks an otherwise valid session. The public policy defines their deletion and 30-day inactive-key retention boundary.
+- Self-hosted renewable sessions use a Secure Enclave P-256 key and have no Apple authentication or App Attest risk-assessment dependency.
+
+## App Store Privacy Metadata
+
+Before submitting Build 7, reconcile the live App Store Connect privacy questionnaire with the shipped protocol 3 behavior:
+
+| App Store privacy field | Build 7 answer |
+| --- | --- |
+| Data type | Device ID |
+| Linked to the user | Yes — the hosted key record is associated with an installation and subscription session. |
+| Purpose | App Functionality, including service security and fraud prevention. |
+| Used for tracking | No. |
+
+The review note should say: "PumpSync-hosted access uses Apple App Attest. The backend stores the App Attest receipt encrypted and stores only a categorical fraud-risk outcome. These records protect account and service sessions, are not used for advertising or tracking, are deleted on an applicable deletion request, and are automatically deleted no later than 30 days after the App Attest key becomes inactive. Self-hosted authentication does not contact or depend on Apple."
+
+Treat the live App Store Connect answers as release state: inspect them again for every candidate rather than assuming a previous questionnaire is still current.
 
 ## Backend Storage
 

@@ -20,13 +20,13 @@ PumpSync does not read unrelated Apple Health data and does not use HealthKit da
 
 | Mode | User experience | Backend behavior | Storage |
 | --- | --- | --- | --- |
-| PumpSync | User subscribes or restores the PumpSync auto-renewable subscription in the iOS app. | Backend validates the signed App Store transaction and Apple App Attest proof, then issues a renewable device-bound session. | Azure Table Storage for hosted operational state. |
+| PumpSync | User subscribes or restores the PumpSync auto-renewable subscription in the iOS app. | Backend validates the signed App Store transaction and protocol 3 App Attest request binding, then issues a renewable device-bound session. Hosted access fails closed on proof or local receipt-validation failure; optional Apple risk assessment is observe-only. | Azure Table Storage for hosted operational state. |
 | Self-hosted | User enters their own backend base URL in app settings. | Backend verifies a signature from an on-device Secure Enclave P-256 key; it has no App Store or Apple authentication dependency. | SQLite by default. |
 | Synthetic demo/App Review | User enters the public demo backend URL and demo Tandem credentials. | Backend runs `SelfHosted` + `SyntheticDemo`; no Tandem network calls are made. | SQLite by default. |
 
 Sign in with Apple is intentionally not part of the current access flow.
 
-Build 6 uses one-hour JWT access tokens plus a rotating refresh credential stored in the device Keychain. Refresh credentials have a 30-day idle and 90-day absolute lifetime. Background sync renews through the device-bound proof without StoreKit; foreground recovery can repair hosted entitlement state through StoreKit when renewal is unavailable. Rotating either backend security key invalidates the affected sessions until the app reconnects in the foreground.
+Build 7 uses renewable authentication protocol 3 while retaining one-hour JWT access tokens and a rotating refresh credential stored in the device Keychain. Refresh credentials have a 30-day idle and 90-day absolute lifetime. Background sync renews through the device-bound proof without StoreKit; foreground recovery can repair hosted entitlement state through StoreKit when renewal is unavailable. Hosted mode requires App Attest. Rotating either backend security key invalidates the affected sessions until the app reconnects in the foreground.
 
 The backend reports its data source on the wire — capabilities and session responses carry `dataSourceMode` (`tandemSource` or `syntheticDemo`) — and the app labels a demo backend's connection status accordingly, so synthetic data cannot silently masquerade as pump data.
 
@@ -67,4 +67,6 @@ The [Privacy Policy](https://pumpsync.ericslutz.dev/privacy/) is the canonical s
 - Credential-bearing requests are limited to the validate and sync endpoints; nothing credential-bearing is written to durable storage.
 - The iOS app discards raw and normalized Tandem payloads after Apple Health confirms the write.
 - Hosted and self-host deployments persist the same operational tables; self-host uses SQLite in the configured database.
+- Hosted protocol 3 additionally stores encrypted App Attest receipts and categorical fraud-risk outcomes for security and fraud prevention. These records are never used for tracking and are retained no later than 30 days after their key becomes inactive.
+- Self-hosted and synthetic demo sessions use the Secure Enclave proof path and do not contact or depend on Apple authentication or App Attest risk assessment.
 - Sync attempts and rate-limit buckets accumulate until a data-deletion request removes the user's rows; there is no automatic time-based cleanup.

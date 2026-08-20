@@ -31,8 +31,9 @@ Current unit/UI coverage includes:
 
 - Auth service behavior.
 - Backend session storage.
-- Cross-platform canonical proof-payload vectors.
-- App Attest assertion validation, Secure Enclave signature validation, refresh rotation/replay handling, and active-session-family enforcement.
+- Cross-platform protocol 3 canonical proof-payload vectors.
+- Hosted enrollment binding for the protocol domain, operation, path, installation ID, request ID, `issuedAt`, challenge digest, key ID, and signed-transaction-JWS digest.
+- App Attest assertion and receipt-risk validation, encrypted receipt persistence and inactive-key cleanup, Secure Enclave signature validation, refresh rotation/replay handling, and active-session-family enforcement.
 - Diagnostics log storage.
 - Health access behavior.
 - PumpSync subscription presentation.
@@ -135,6 +136,19 @@ Automated tests do not replace real flow checks. For user-facing changes, verify
 - Duplicate-prevention behavior on repeated syncs.
 - Synthetic demo connection with the public demo backend and demo credentials.
 - Data deletion request link and installation ID support path.
+
+## Build 7 TestFlight Migration
+
+Build 7 keeps marketing version `1.0.0` and increments only `CFBundleVersion`. Before adding the candidate to testers:
+
+1. Deploy the compatible protocol 3 backend to nonproduction and confirm capabilities reports protocol `3`.
+2. Archive with the `PumpSync Beta` scheme and verify the archive carries the production App Attest entitlement while still targeting the nonproduction hosted API.
+3. Test a clean hosted enrollment on a physical device. Confirm the App Attest key is created, enrolled once, reused for refresh, and reset after an explicit invalid-key response.
+4. Verify hosted enrollment fails closed for a bad challenge, request-binding mismatch, and invalid local receipt. Separately exercise unavailable or non-blocking Apple risk assessment and confirm it is recorded as observe-only without preventing an otherwise valid session.
+5. Verify self-hosted enrollment and renewal still use Secure Enclave proofs without an Apple Account, StoreKit entitlement, App Attest call, or receipt record.
+6. Exercise foreground renewal, system-launched background renewal, and recovery after an intentionally invalidated hosted session.
+7. Confirm support diagnostics report protocol `3` and the proof kind but never contain a challenge, key ID, signed transaction JWS, App Attest receipt, risk outcome, assertion, or refresh credential.
+8. Verify the public privacy and deletion pages, App Store Connect privacy metadata, and TestFlight review notes match the shipped behavior before inviting testers.
 
 ## Definition of Done
 
