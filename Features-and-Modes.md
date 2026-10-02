@@ -22,13 +22,13 @@ PumpSync does not read unrelated Apple Health data and does not use HealthKit da
 | --- | --- | --- | --- |
 | PumpSync | User subscribes or restores the PumpSync auto-renewable subscription in the iOS app. | Backend validates the signed App Store transaction and protocol 3 App Attest request binding, then issues a renewable device-bound session. Hosted access fails closed on proof or local receipt-validation failure; optional Apple risk assessment is observe-only. | Azure Table Storage for hosted operational state. |
 | Self-hosted | User enters their own backend base URL in app settings. | Backend verifies a signature from an on-device Secure Enclave P-256 key; it has no App Store or Apple authentication dependency. | SQLite by default. |
-| Synthetic demo/App Review | User enters the public demo backend URL and demo Tandem credentials. | Backend runs `SelfHosted` + `SyntheticDemo`; no Tandem network calls are made. | SQLite by default. |
+| Synthetic demo/App Review | Settings → Sample Preview uses an isolated authenticated demo session and in-memory demo credentials (preview-capable release). | Backend runs `SelfHosted` + `SyntheticDemo`; no Tandem network calls are made. | SQLite by default. |
 
 Sign in with Apple is intentionally not part of the current access flow.
 
 Build 7 uses renewable authentication protocol 3 while retaining one-hour JWT access tokens and a rotating refresh credential stored in the device Keychain. Refresh credentials have a 30-day idle and 90-day absolute lifetime. A renewable credential authenticates an installation but never authorizes subscription-backed access by itself: every protected hosted request also checks the backend's current entitlement. When the backend reports that the subscription is inactive, PumpSync preserves a renewable device session and shows subscription attention while continuing to deny the current sync. Later iOS-granted background opportunities can retry without StoreKit, and resume automatically after a verified App Store renewal updates the backend entitlement. Foreground recovery can use StoreKit when no active entitlement is available. Hosted mode requires App Attest. Rotating either backend security key invalidates the affected sessions until the app reconnects in the foreground.
 
-The backend reports its data source on the wire — capabilities and session responses carry `dataSourceMode` (`tandemSource` or `syntheticDemo`) — and the app labels a demo backend's connection status accordingly, so synthetic data cannot silently masquerade as pump data.
+The backend reports its data source on the wire — capabilities and session responses carry `dataSourceMode` (`tandemSource` or `syntheticDemo`) — and the app labels a demo backend's connection status accordingly. Labels alone are not a Health write boundary; the preview-capable release additionally requires provenance on every batch and rejects synthetic imports.
 
 ## Backend Modes
 
@@ -56,9 +56,10 @@ Main routes:
 - `POST /api/v1/app-store/notifications`
 - `GET /api/v1/status`
 - `POST /api/v1/tandem/credentials/validate`
+- `POST /api/v1/preview/tandem` (preview-capable release)
 - `POST /api/v1/sync/tandem`
 
-`status`, `tandem/credentials/validate`, and `sync/tandem` require a bearer access token whose session family remains active. Session creation and refresh rotate the credential and persist only its backend verifier.
+`status`, `tandem/credentials/validate`, `preview/tandem`, and `sync/tandem` require a bearer access token whose session family remains active. Session creation and refresh rotate the credential and persist only its backend verifier.
 
 ## Data Handling
 
@@ -70,3 +71,14 @@ The [Privacy Policy](https://pumpsync.ericslutz.dev/privacy/) is the canonical s
 - Hosted protocol 3 additionally stores encrypted App Attest receipts and categorical fraud-risk outcomes for security and fraud prevention. These records are never used for tracking and are retained no later than 30 days after their key becomes inactive.
 - Self-hosted and synthetic demo sessions use the Secure Enclave proof path and do not contact or depend on Apple authentication or App Attest risk assessment.
 - Sync attempts and rate-limit buckets accumulate until a data-deletion request removes the user's rows; there is no automatic time-based cleanup.
+
+
+## Preview-capable release boundary
+
+This documents the new local candidate contract; rollout and actual-device acceptance are pending. Every downloaded batch requires server-derived `dataSourceMode` (`tandemSource` or `syntheticDemo`). Capabilities advertise `supportsImportPreview`. Missing, unknown, contradictory, or stale provenance is blocked, never inferred from an endpoint URL. A custom backend can misrepresent its source; provenance is not independent clinical attestation.
+
+`POST /api/v1/preview/tandem` accepts the existing sync request fields, requires normal session/access checks, shares the aggregate download rate limit, and reuses normalization without claiming a client Health commit. Synthetic `POST /api/v1/sync/tandem` returns HTTP 409 `synthetic_preview_only` without samples, including for legacy clients. Unsupported servers require upgrade, with no preview-to-sync fallback.
+
+Optional real Preview Import and separate foreground-only Sample Preview render read-only converted records. Preview has no Health authorization/write, ledger, watermark, scheduler, or live preference mutation. Records are cleared on dismissal/backgrounding; demo credentials/tokens remain in memory. Legitimate manual and automatic imports retain their existing behavior through the guarded Health adapter.
+
+Deploy the protected demo image first, drain every old serving replica, then deploy provenance-capable real backends before distributing the new app. Use an immutable released commit SHA; verify authentication, capabilities, preview provenance, and synthetic legacy rejection. Rollback must retain synthetic-import protection. The minimum compatible backend release is the release tag selected for this contract; no numeric version is assigned yet.

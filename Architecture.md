@@ -68,11 +68,11 @@ Hosted service, self-hosting, and synthetic demo use the same API contracts and 
 3. For a newly attested hosted key, the backend stores the locally validated App Attest receipt encrypted and may submit it to Apple for a categorical risk outcome used only for service security and fraud prevention. The optional Apple risk exchange is currently disabled, is observe-only when enabled, and does not block an otherwise valid session. Self-hosted enrollment uses the Secure Enclave proof and never enters this Apple-dependent path.
 4. The backend issues a one-hour access token and rotating refresh credential. The plaintext refresh credential remains in the iOS Keychain; the backend stores only a verifier and public-key/replay state.
 5. The user saves Tandem credentials in the iOS Keychain.
-6. During validate or sync, the app sends Tandem credentials — plus the device's IANA time zone, which the backend uses to anchor Tandem's pump-local timestamps — to the configured backend over HTTPS.
+6. During validate, sync, or real preview, the app sends Tandem credentials — plus the device's IANA time zone, which the backend uses to anchor Tandem's pump-local timestamps — to the configured backend over HTTPS.
 7. The backend validates the active session family and authenticates with Tandem Source, or with the synthetic demo authenticator in demo mode.
 8. The backend clamps the requested history window to Tandem's ~14-day availability boundary and reports the effective window in the response; the app surfaces a data-gap notice when the clamp discarded part of the requested range.
 9. The backend normalizes Tandem pump events into insulin and carbohydrate samples with window-independent external ids (open trailing basal segments are withheld until a later pump event closes them) and returns them to the app.
-10. The app writes authorized samples to Apple Health, records only the confirmed writes in its duplicate-prevention ledger, and advances its sync watermark from the server-reported effective window.
+10. For legitimate sync only, the app verifies required batch provenance and current session/configuration/credential context immediately before writing authorized samples to Apple Health, records only the confirmed writes in its duplicate-prevention ledger, and advances its sync watermark from the server-reported effective window.
 11. The app and backend discard raw Tandem events and normalized samples after the response/write path completes.
 
 ## Hosted Routing
@@ -101,3 +101,14 @@ Hosted mode uses Azure Table Storage for operational state:
 - Redacted audit/data-deletion events.
 
 Self-host and demo mode use SQLite by default. Self-host users are responsible for backing up and protecting their SQLite database and TLS/reverse-proxy credentials.
+
+
+## Preview-capable release boundary
+
+This documents the new local candidate contract; rollout and actual-device acceptance are pending. Every downloaded batch requires server-derived `dataSourceMode` (`tandemSource` or `syntheticDemo`). Capabilities advertise `supportsImportPreview`. Missing, unknown, contradictory, or stale provenance is blocked, never inferred from an endpoint URL. A custom backend can misrepresent its source; provenance is not independent clinical attestation.
+
+`POST /api/v1/preview/tandem` accepts the existing sync request fields, requires normal session/access checks, shares the aggregate download rate limit, and reuses normalization without claiming a client Health commit. Synthetic `POST /api/v1/sync/tandem` returns HTTP 409 `synthetic_preview_only` without samples, including for legacy clients. Unsupported servers require upgrade, with no preview-to-sync fallback.
+
+Optional real Preview Import and separate foreground-only Sample Preview render read-only converted records. Preview has no Health authorization/write, ledger, watermark, scheduler, or live preference mutation. Records are cleared on dismissal/backgrounding; demo credentials/tokens remain in memory. Legitimate manual and automatic imports retain their existing behavior through the guarded Health adapter.
+
+Deploy the protected demo image first, drain every old serving replica, then deploy provenance-capable real backends before distributing the new app. Use an immutable released commit SHA; verify authentication, capabilities, preview provenance, and synthetic legacy rejection. Rollback must retain synthetic-import protection. The minimum compatible backend release is the release tag selected for this contract; no numeric version is assigned yet.

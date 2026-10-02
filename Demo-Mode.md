@@ -1,48 +1,22 @@
 # Demo Mode
 
-Demo mode is for reviewers or testers without a Tandem account. The hosted demo returns deterministic synthetic insulin and carbohydrate data, never contacts Tandem, and identifies itself to the app as a demo service. This page is the end-to-end walkthrough; the backend repository's [`docs/synthetic-demo.md`](https://github.com/eslutz/PumpSync-Backend/blob/main/docs/synthetic-demo.md) is the repo-local quickstart these steps stay in sync with.
+The public demo remains available for authenticated Sample Preview. These instructions describe the new preview-capable release; deployment, authenticated physical-device acceptance, and Apple's agreement remain pending. Older synthetic-import walkthroughs must not be used.
 
-Have a real Tandem account and want to self-host against it instead? See [[Self-Hosting|Self-Hosting]].
+## Sample Preview on an iPhone
 
-## Try the Hosted Demo (no server, no Tandem account)
+1. Open **Settings → Sample Preview** without changing the live Connection or Tandem Account settings.
+2. Connect to the public demo service, `https://demo.pumpsync.ericslutz.dev/api`, through normal Secure Enclave authentication.
+3. Enter public demo credentials: username `demo@pumpsync.app`, password `PumpSyncDemo123!`, region United States. Validate them through the backend.
+4. Keep the initial **Past 2 days** range and local **U100** concentration, or adjust these preview-only choices.
+5. Download the preview. Read **Sample data — nothing is saved to Apple Health**, the downloaded-record count, effective range, and converted insulin/carbohydrate row details.
+6. Close the preview. Backgrounding also cancels work and clears fetched records and transient demo credentials/tokens. Your real connection, credentials, concentration, ledger, watermark, and Health records remain intact.
 
-1. Install PumpSync and open **Settings**.
-2. In **Connection**, set the connection mode to **Self-hosted**.
-3. Enter the server URL exactly, including `/api`:
+No Health permission, import action, or sample deletion is required. Preview cannot demonstrate Health persistence, duplicate prevention, or hosted purchase/restore. Those require separate legitimate-data device evidence and normal hosted subscription steps. Opening Sample Preview is unavailable during a real import; automatic imports defer while it is active.
 
-   ```text
-   https://demo.pumpsync.ericslutz.dev/api
-   ```
+## Backend and troubleshooting
 
-4. Tap **Connect**. The status should read that you are connected to a **demo service**.
-5. Open **Settings → Tandem Account** and enter the demo credentials, then tap **Save Credentials**:
+Use the backend-owned [synthetic demo quickstart](https://github.com/eslutz/PumpSync-Backend/blob/main/docs/synthetic-demo.md) and [configuration reference](https://github.com/eslutz/PumpSync-Backend/blob/main/docs/configuration.md) for local containers. Local integration tests do not prove iPhone Secure Enclave authentication; there is no simulator software-key bypass.
 
-   ```text
-   Username: demo@pumpsync.app
-   Password: PumpSyncDemo123!
-   Region: United States
-   ```
+Capabilities must advertise `dataSourceMode: syntheticDemo` and `supportsImportPreview: true`. Protected `POST /api/v1/preview/tandem` uses normal authentication and returns provenance-bearing records. Protected `POST /api/v1/sync/tandem` rejects synthetic deployments with HTTP 409 `synthetic_preview_only` and no samples. An older server requires upgrade; never fall back to the import endpoint.
 
-6. Open **Settings → Apple Health** and allow insulin and carbohydrate write access.
-7. Go to the **Sync** tab, optionally pick a history range (past 2 / 7 / 14 days), and tap **Start Initial Sync**.
-
-The demo writes synthetic samples (three meals a day with matching boluses, attributed to device `demo-tandem-pump`) into the real Apple Health store of the device — use a test device, or delete the samples from Apple Health afterward.
-
-## Run the Demo Locally
-
-```sh
-git clone https://github.com/eslutz/PumpSync-Backend.git && cd PumpSync-Backend
-cp .env.demo.example .env
-sed -i.bak "s#^PumpSync__ServiceTokenSigningKey=.*#PumpSync__ServiceTokenSigningKey=$(openssl rand -base64 32)#" .env
-rm .env.bak
-docker compose up --build
-curl http://localhost:8080/api/v1/capabilities
-```
-
-Expect `"dataSourceMode":"syntheticDemo"`. Connect from the iOS Simulator with `http://localhost:8080/api` and the demo credentials above.
-
-## Troubleshooting
-
-- **App says it's connected to a demo service and you expected real data:** you're pointed at a backend running in demo mode — check the server URL, or if self-hosting, confirm you copied `.env.demo.example` (not `.env.example`) and that `/api/v1/capabilities` reports `"dataSourceMode":"syntheticDemo"`.
-- **Container exits immediately:** the signing key is still the placeholder. Check `docker logs`.
-- **Synthetic samples showing up in Apple Health you don't want:** delete them directly in the Health app, or run the demo only on a test device.
+Invalid credentials, expired sessions, unavailable services, and cancellation should produce actionable local feedback. Demo input must never contain real Tandem credentials. See [App Review access plan](App-Review-Access-Plan) for release gates and the unsent Apple arrangement proposal.

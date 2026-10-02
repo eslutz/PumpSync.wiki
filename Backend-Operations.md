@@ -104,3 +104,14 @@ The runtime token is stored in Key Vault as `GitHubContainerRegistry--PullToken`
 `tools/PumpSync.DataDeletionRequest` is the operator CLI for hosted and self-host data deletion requests. For the build/dry-run/execute commands, see the backend repo's [`docs/data-deletion.md`](https://github.com/eslutz/PumpSync-Backend/blob/main/docs/data-deletion.md).
 
 Hosted deletion includes the encrypted App Attest receipt and categorical risk outcome associated with the deleted key. Independently of a request, retention cleanup must remove both no later than 30 days after the key becomes inactive. Self-host storage has neither record because self-hosted authentication never uses App Attest.
+
+
+## Preview-capable release boundary
+
+This documents the new local candidate contract; rollout and actual-device acceptance are pending. Every downloaded batch requires server-derived `dataSourceMode` (`tandemSource` or `syntheticDemo`). Capabilities advertise `supportsImportPreview`. Missing, unknown, contradictory, or stale provenance is blocked, never inferred from an endpoint URL. A custom backend can misrepresent its source; provenance is not independent clinical attestation.
+
+`POST /api/v1/preview/tandem` accepts the existing sync request fields, requires normal session/access checks, shares the aggregate download rate limit, and reuses normalization without claiming a client Health commit. Synthetic `POST /api/v1/sync/tandem` returns HTTP 409 `synthetic_preview_only` without samples, including for legacy clients. Unsupported servers require upgrade, with no preview-to-sync fallback.
+
+Optional real Preview Import and separate foreground-only Sample Preview render read-only converted records. Preview has no Health authorization/write, ledger, watermark, scheduler, or live preference mutation. Records are cleared on dismissal/backgrounding; demo credentials/tokens remain in memory. Legitimate manual and automatic imports retain their existing behavior through the guarded Health adapter.
+
+Deploy the protected demo image first, drain every old serving replica, then deploy provenance-capable real backends before distributing the new app. Use an immutable released commit SHA; verify authentication, capabilities, preview provenance, and synthetic legacy rejection. Rollback must retain synthetic-import protection. The minimum compatible backend release is the release tag selected for this contract; no numeric version is assigned yet.

@@ -14,6 +14,7 @@
 - [Versioning and Releases](Versioning-and-Releases)
 - [Testing and Verification](Testing-and-Verification)
 - [App Store and Privacy](App-Store-and-Privacy)
+- [App Review Access Plan](App-Review-Access-Plan)
 - [Contributing](Contributing)
 
 **Legal**
