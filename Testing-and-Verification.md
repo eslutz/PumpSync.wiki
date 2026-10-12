@@ -46,6 +46,45 @@ Current unit/UI coverage includes:
 
 For iOS changes, include focused tests for the touched area and run the full `PumpSync` scheme test action when possible.
 
+## Pinned session contract lane
+
+From the frontend checkout, run:
+
+```sh
+bash scripts/ios/validate-session-contract.sh --backend-path ../PumpSync.backend
+```
+
+The backend checkout must be clean and match the exact source revision in the frontend test-only `PumpSyncTests/session-contract-manifest.json`.
+CI checks out `eslutz/PumpSync-Backend` at that revision.
+Backend tests exercise actual hosted/self-hosted routes, challenges, refresh use cases, HTTP serialization, tokens, bearer guard and SQLite compare-and-swap; only external Apple attestation/StoreKit verification is substituted.
+A scheduling decorator makes two real refresh use cases read the same persisted source, while forwarding every repository operation and CAS result unchanged; exactly one response wins, the loser is rejected, and the winning bearer remains usable.
+The suite checks changed families/tokens, old-bearer rejection, proof/request replay, hosted monotonic counters and refresh-reuse revocation.
+Self-hosted signature validation uses actual ECDSA proofs; App Attest hardware/certificate/service acceptance remains a separate physical-device gate.
+
+Tests export an allowlist of fields from actual before/after HTTP JSON, replacing credential/family values with test-only labels.
+The script copies these exact exports temporarily into the XCTest resource bundle and drives the real API decoder, `AuthService`, owned `SyncCoordinator` and guarded Health test boundary.
+An injected session-store clock triggers renewal without altering exported JSON.
+The consumer asserts one rotated refresh, one fresh download, preserved local connection continuity and one confirmed test-boundary import.
+No fixture, verification replacement or authentication bypass enters either deployed binary.
+The script removes generated resources, regenerates the project and preserves logs, result bundle, exports and backend source revision under ignored `TestResults/`.
+Missing-resource skips do not pass this lane; normal unit/Cloud runs skip these two consumers because the separate contract lane supplies their resources.
+
+Run one build runner at a time: iOS wrappers use `-jobs 1 -parallel-testing-enabled NO`; the contract exporter uses serial Release .NET execution and rejects warnings.
+Keep the strict Tandem `eventCodes` regression and synthetic `/api/v1/sync/tandem` HTTP 409 protection in the full backend suite.
+
+## Authentication reliability acceptance
+
+Source tests distinguish ready/cached/refreshed/re-enrolled recovery from deferred recovery, required user action, rejection and cancellation.
+Owned sync attempts distinguish completed, freshness-skipped, blocked, deferred, canceled, context-replaced, failed and restart-interrupted outcomes.
+A completed authentication operation alone does not establish sync success; dedicated attempt history must show the owned terminal result and backend telemetry must show the actual Tandem request.
+Successful counts and watermark describe confirmed import completion separately from attempted recovery.
+
+Before candidate distribution, retain full Cloud-parity simulator/repetition evidence, independent whole-branch review and separate Beta/Release configuration checks.
+Cloud Test, Archive and internal TestFlight assignment remain separate gates.
+Physical acceptance must preserve the existing Health store and prove foreground renewal/import, repeat deduplication, real-preview dismissal, genuine App Attest behavior and at least two naturally granted expired-token background attempts correlated with backend requests and client completion.
+Absent system scheduling is inconclusive; a warm backend does not prove an iOS execution grant.
+The current source work does not authorize deployment, candidate dispatch or phone writes.
+
 ## Physical Device Validation
 
 Physical iPhone validation is separate from simulator validation. Resolve the connected destination each time:

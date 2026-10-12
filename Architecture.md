@@ -75,6 +75,30 @@ Hosted service, self-hosting, and synthetic demo use the same API contracts and 
 10. For legitimate sync only, the app verifies required batch provenance and current session/configuration/credential context immediately before writing authorized samples to Apple Health, records only the confirmed writes in its duplicate-prevention ledger, and advances its sync watermark from the server-reported effective window.
 11. The app and backend discard raw Tandem events and normalized samples after the response/write path completes.
 
+## Connection and sync ownership
+
+A local `AuthConnectionIdentity` preserves import continuity through verified rotation of the exact captured refresh source.
+Enrollment creates a new identity; backend session families still rotate, and older bearer tokens remain rejected.
+Session and identity share one device-only Keychain record.
+The auth journal records prepared, submitted and validated-response phases before publishing usable credentials; startup replays a received response only when the persistent generation, binding and exact source still belong to that operation.
+An unresolved submitted request has an uncertain outcome and requires fresh enrollment at a permitted opportunity, rather than replay of consumed credentials.
+
+One `SyncIntent` owns recovery through download and the guarded Health save, retaining its original manual, app-open or background trigger.
+Overlapping callers share work while retaining individual leases; canceling the last lease fences new requests and success publication.
+A background task needs a live system grant and cannot acquire foreground StoreKit or Health UI permission from auth recovery.
+A re-enrollment permits at most one fresh replacement snapshot and download for that intent.
+Confirmed submitted Health writes are ledgered even if cancellation or context replacement prevents success publication.
+
+Successful counts and history watermarks belong to a storage-only Tandem account UUID and canonical real backend, independently of auth rotation.
+Same-account revalidation/password changes retain that ownership; account/backend changes reset the active cursor to the selected initial range while preserving the ledger, HMAC key, Health identifiers and existing Health data.
+Legacy unbound metadata cannot prove its owner and resets its active cursor with `legacyUnbound`; failed atomic credential-record migration leaves the original records intact and unavailable for use until migration succeeds.
+
+`SyncAttemptStore` records the operation-local ID, original trigger, last stage, categorical outcome/reason, elapsed duration and an available allowlisted backend correlation ID.
+It retains the latest 20 terminal attempts plus one active attempt, which becomes interrupted on restart.
+Every stage/terminal transition reaches the bounded event log; support bundles also include dedicated attempt history so the 50-event tail cannot hide an early proof/recovery failure.
+Attempt records have no fields for private account/installation IDs, credentials, proofs, challenges, JWS, raw pump records or Health values.
+They cannot advance successful metadata or invalidate replacement credentials.
+
 ## Hosted Routing
 
 `project.yml` defines hosted API base URLs. Public documentation should describe the environment split without publishing live hosted endpoint values.

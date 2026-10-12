@@ -1,6 +1,6 @@
 # App Review access plan
 
-Updated 2026-10-02. Architecture and local implementation are authorized. Local candidate implementation and source review are complete; physical acceptance, deployment and Apple approval remain pending.
+Updated 2026-10-11. Architecture and local implementation are authorized. Local candidate implementation and source review are complete; physical acceptance, deployment and Apple approval remain pending.
 
 ## Decision
 
@@ -40,6 +40,17 @@ The local candidate implements authenticated preview, required batch provenance,
 The six original UI-review fixes remain in the local baseline. Backend source review is approved; full Release tests pass, including privacy-safe Tandem logs and dependency telemetry. iOS full validation passes 290 unit and 14 UI tests with zero warnings; unsigned Beta/Release hardware builds also pass. Whole-branch review and scoped re-review are approved after fixing a padded source-mode configuration mismatch and preview privacy copy. The refreshed backend Release suite passes 302 tests; the rebuilt local synthetic container passes readiness/provenance/access smoke checks. The connected iPhone is USB-paired with Developer Mode enabled; no candidate installation or Health write has been performed. See the [candidate acceptance record](https://github.com/eslutz/PumpSync/blob/main/docs/reviews/2026-10-01-preview/acceptance.md) for exact evidence and remaining gates.
 
 These changes are not deployed or distributed. Existing public backends and installed app releases must not be presumed protected until the protection-first rollout is verified. The user initially reported successful real-data checks on 2026-10-02, then supplied a build 33 support bundle showing repeated Tandem request failures and the last successful sync on September 28. Current real sync and candidate-specific acceptance remain unproven; retain the initial report as a user observation rather than a release pass. Subsequent upstream comparison identified the obsolete Tandem pump-log query key (`eventIds`, now `eventCodes`) as the request-contract failure. The local correction and isolated backend backport are tested; deployment and successful build 33 device recovery remain pending. Sample-preview device checks, VoiceOver and Apple's review-arrangement acceptance remain pending.
+
+## Authentication reliability source update
+
+The authentication/sync reliability branch adds client-owned continuity, recoverable auth commits, bounded typed recovery, one execution owner, account-owned history and bounded support-safe attempt history.
+The pinned backend-to-iOS contract lane consumes actual scrubbed HTTP session responses and proves family rotation leads to an eligible test-boundary import; it preserves the strict Tandem query and synthetic-import rejection regressions.
+These are source/test gates, not new reviewer access, shipped fixtures, subscription bypasses or candidate/device acceptance.
+See [Architecture](Architecture), [Testing and Verification](Testing-and-Verification) and the [authentication reliability plan](Authentication-and-Sync-Reliability-Plan).
+
+App Review acceptance still requires the existing preview arrangement, physical read-only preview checks and legitimate-record Health import evidence.
+Candidate distribution, naturally granted background execution and genuine Apple hardware/service validation remain pending.
+No phone installation, Health mutation, public demo change or backend deployment is part of this source task.
 
 ## Product behavior
 
