@@ -11,7 +11,7 @@ PumpSync has one iOS app and one backend API that supports hosted service, real 
 - Lets users choose PumpSync through StoreKit or enter a self-hosted backend URL.
 - Provides settings, sync, privacy/data handling, diagnostics, and support surfaces.
 - Lets users start a sync manually at any time.
-- Checks for any pump data not yet synced when the app opens after initial setup and during iOS background refresh opportunities. PumpSync aims to keep Apple Health less than four hours behind, but iOS controls when background work runs; the app also provides a manual sync action and shows the last successful sync time.
+- Checks for available pump data when a sync is due on app open and during iOS background refresh opportunities. The app also provides Sync Now and shows the last successful sync time; see [sync behavior](Architecture#sync-behavior) for timing and completion semantics.
 - Supports App Intents shortcuts for PumpSync flows.
 
 PumpSync does not read unrelated Apple Health data and does not use HealthKit data for advertising, marketing, or data mining.
@@ -79,6 +79,6 @@ This documents the new local candidate contract; rollout and actual-device accep
 
 `POST /api/v1/preview/tandem` accepts the existing sync request fields, requires normal session/access checks, shares the aggregate download rate limit, and reuses normalization without claiming a client Health commit. Synthetic `POST /api/v1/sync/tandem` returns HTTP 409 `synthetic_preview_only` without samples, including for legacy clients. Unsupported servers require upgrade, with no preview-to-sync fallback.
 
-Settings → Developer → Diagnostics → Inspect source data provides optional read-only inspection using the current real connection. Inspection performs no Health write, ledger, watermark, scheduler, or live preference mutation. Records are cleared on dismissal/backgrounding. The dedicated Sample Preview feature is removed; any replacement demonstration mode requires the approval process in [App Review access plan](App-Review-Access-Plan). Legitimate manual and automatic imports retain their guarded Health adapter.
+Settings → Developer → Diagnostics → Inspect source data provides optional inspection through the current real connection; see [source data inspection](Architecture#source-data-inspection) for its retention, refresh, and Apple Health boundaries. The dedicated Sample Preview feature is removed; any replacement demonstration mode requires the approval process in [App Review access plan](App-Review-Access-Plan). Legitimate manual and automatic imports retain their guarded Health adapter.
 
 Deploy the protected demo image first, drain every old serving replica, then deploy provenance-capable real backends before distributing the new app. Use an immutable released commit SHA; verify authentication, capabilities, preview provenance, and synthetic legacy rejection. Rollback must retain synthetic-import protection. The minimum compatible backend release is the release tag selected for this contract; no numeric version is assigned yet.

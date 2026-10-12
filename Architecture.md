@@ -99,6 +99,44 @@ Every stage/terminal transition reaches the bounded event log; support bundles a
 Attempt records have no fields for private account/installation IDs, credentials, proofs, challenges, JWS, raw pump records or Health values.
 They cannot advance successful metadata or invalidate replacement credentials.
 
+## Sync behavior
+
+PumpSync imports available basal insulin, bolus insulin, and carbohydrate records from Tandem Source, subject to the user's Apple Health write permissions.
+Insulin amounts are converted using the selected concentration; carbohydrate amounts are unchanged.
+Sync Now requests a foreground sync without waiting for the freshness threshold.
+On app activation, foreground recovery attempts a sync if no successful sync exists or the last successful sync is at least four hours old, after checking the current connection, account, and access requirements.
+Already-running sync work is shared rather than duplicated.
+
+Background requests specify an earliest start four hours after scheduling; this is not a four-hour deadline or a guarantee that Apple Health is less than four hours behind.
+iOS decides whether and when to grant background time.
+A granted background task attempts a sync without applying the app-open freshness skip.
+Keep the app open while a foreground sync is running; navigating within PumpSync is supported.
+
+Last Successful Sync records a completed sync, including a completion with no new records.
+It does not prove that every returned record was written: per-type Health permissions and deduplication can reduce the imported count.
+A failed or canceled attempt does not replace the successful timestamp.
+
+## Source data inspection
+
+Settings → Developer → Diagnostics → Inspect source data loads a temporary snapshot from `POST /api/v1/preview/tandem`.
+Viewing or refreshing it makes no Health write and does not mutate the import ledger, sync watermark, background schedule, or sync preferences.
+The app's independent foreground/background sync policy still applies; inspection does not pause or start a Health import.
+
+Completed records stay in memory while the inspection screen survives app inactivity, background/resume, or tab changes.
+Returning to the loaded screen makes no preview request merely to restore those records.
+Leaving the screen's navigation lifetime or terminating the process releases the snapshot; records are not persisted to disk.
+Changes to the pump credentials, backend configuration, or connection removal invalidate the retained snapshot; renewal for the same account and configuration can retain it.
+
+Refresh Records makes a new request using the current account's sync watermark (or initial import range) and the current time, so its window can differ from the previous snapshot.
+The prior snapshot remains visible during refresh and after a transient refresh failure, with its original fetch timestamp and concentration.
+An interrupted initial load can restart when the app becomes active again.
+This display cache never authorizes a Health import.
+
+Records are displayed newest first; the requested range lists Newest before Oldest, while each basal interval remains start-to-end.
+Collapsed insulin rows show the pump-reported amount in pump units; expanded details separately label the calculated Apple Health equivalent in IU and the concentration used.
+An equivalent is a calculation, not proof of an actual Health write.
+The snapshot's concentration remains fixed until a successful refresh.
+
 ## Hosted Routing
 
 `project.yml` defines hosted API base URLs. Public documentation should describe the environment split without publishing live hosted endpoint values.
@@ -133,6 +171,6 @@ This documents the new local candidate contract; rollout and actual-device accep
 
 `POST /api/v1/preview/tandem` accepts the existing sync request fields, requires normal session/access checks, shares the aggregate download rate limit, and reuses normalization without claiming a client Health commit. Synthetic `POST /api/v1/sync/tandem` returns HTTP 409 `synthetic_preview_only` without samples, including for legacy clients. Unsupported servers require upgrade, with no preview-to-sync fallback.
 
-Settings → Developer → Diagnostics → Inspect source data provides optional read-only inspection using the current real connection. Inspection performs no Health write, ledger, watermark, scheduler, or live preference mutation. Records are cleared on dismissal/backgrounding. The dedicated Sample Preview feature is removed; any replacement demonstration mode requires the approval process in [App Review access plan](App-Review-Access-Plan). Legitimate manual and automatic imports retain their guarded Health adapter.
+Settings → Developer → Diagnostics → Inspect source data provides optional inspection through the current real connection; see [source data inspection](Architecture#source-data-inspection) for its retention, refresh, and Apple Health boundaries. The dedicated Sample Preview feature is removed; any replacement demonstration mode requires the approval process in [App Review access plan](App-Review-Access-Plan). Legitimate manual and automatic imports retain their guarded Health adapter.
 
 Deploy the protected demo image first, drain every old serving replica, then deploy provenance-capable real backends before distributing the new app. Use an immutable released commit SHA; verify authentication, capabilities, preview provenance, and synthetic legacy rejection. Rollback must retain synthetic-import protection. The minimum compatible backend release is the release tag selected for this contract; no numeric version is assigned yet.
