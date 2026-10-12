@@ -46,28 +46,17 @@ Current unit/UI coverage includes:
 
 For iOS changes, include focused tests for the touched area and run the full `PumpSync` scheme test action when possible.
 
-## Pinned session contract lane
+## Committed session contract snapshots
 
-From the frontend checkout, run:
+Both hosted and self-hosted consumers run in every full local, GitHub CI and Xcode Cloud suite. Frontend test resources contain sanitized, versioned snapshots from actual backend HTTP responses, with the source revision and SHA-256 checksums in `session-contract-manifest.json`. No frontend automation requires backend access, credentials or a .NET SDK. Missing snapshots fail rather than skip.
 
-```sh
-bash scripts/ios/validate-session-contract.sh --backend-path ../PumpSync.backend
-```
+The backend HTTP tests freeze the service clock and rebase expiration dates to a fixed test-only epoch while preserving exact intervals. Credentials and identifiers are replaced with explicit test labels and only allowlisted fields are exported. Normal backend CI and deployment validation compare fresh exports with the backend's committed snapshots and reject drift. Application binaries contain neither these resources nor the exporter.
 
-The backend checkout must be clean and match the exact source revision in the frontend test-only `PumpSyncTests/session-contract-manifest.json`.
-CI checks out `eslutz/PumpSync-Backend` at that revision.
-Backend tests exercise actual hosted/self-hosted routes, challenges, refresh use cases, HTTP serialization, tokens, bearer guard and SQLite compare-and-swap; only external Apple attestation/StoreKit verification is substituted.
-A scheduling decorator makes two real refresh use cases read the same persisted source, while forwarding every repository operation and CAS result unchanged; exactly one response wins, the loser is rejected, and the winning bearer remains usable.
-The suite checks changed families/tokens, old-bearer rejection, proof/request replay, hosted monotonic counters and refresh-reuse revocation.
-Self-hosted signature validation uses actual ECDSA proofs; App Attest hardware/certificate/service acceptance remains a separate physical-device gate.
+The frontend consumer drives its real API decoder, authentication service, sync coordinator and guarded Health test boundary using the recorded responses. It verifies rotated credentials, preserved connection continuity and a successful import at the test boundary; Apple attestation/StoreKit services and physical Health writes remain separate acceptance gates.
 
-Tests export an allowlist of fields from actual before/after HTTP JSON, replacing credential/family values with test-only labels.
-The script copies these exact exports temporarily into the XCTest resource bundle and drives the real API decoder, `AuthService`, owned `SyncCoordinator` and guarded Health test boundary.
-An injected session-store clock triggers renewal without altering exported JSON.
-The consumer asserts one rotated refresh, one fresh download, preserved local connection continuity and one confirmed test-boundary import.
-No fixture, verification replacement or authentication bypass enters either deployed binary.
-The script removes generated resources, regenerates the project and preserves logs, result bundle, exports and backend source revision under ignored `TestResults/`.
-Both consumers are required in full automated local, GitHub CI and Xcode Cloud test runs. The shared preparation script generates resources from the clean pinned backend before test-project generation; it installs the backend SDK if unavailable. Missing resources fail the tests instead of skipping. GitHub CI prepares the backend checkout and SDK before its full suite, and Xcode Cloud prepares resources in its post-clone hook. Direct Xcode test runs require preparation first. The local Cloud preflight runs the recovery UI check once at standard text size and once at maximum accessibility text size; extra repetitions are reserved for investigating intermittent or timing-sensitive failures.
+For an intentional contract change, regenerate and review the backend snapshots using `bash scripts/update-session-contract.sh`, then commit them with the backend change. From that clean committed checkout, update the frontend copies using `bash scripts/ios/update-session-contract-snapshots.sh --backend-path <checkout>` and commit the snapshots and provenance manifest. CI never silently commits contract changes. A frontend pass proves compatibility with the recorded backend revision; later backend contract changes need a reviewed frontend update before release.
+
+For the focused frontend consumer check, run `bash scripts/ios/validate-session-contract.sh`. The local Cloud preflight additionally runs recovery once at standard text size and once at maximum accessibility text size. Extra repetitions are reserved for intermittent or timing-sensitive investigations.
 
 Run one build runner at a time: iOS wrappers use `-jobs 1 -parallel-testing-enabled NO`; the contract exporter uses serial Release .NET execution and rejects warnings.
 Keep the strict Tandem `eventCodes` regression and synthetic `/api/v1/sync/tandem` HTTP 409 protection in the full backend suite.
