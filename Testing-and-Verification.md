@@ -67,7 +67,7 @@ An injected session-store clock triggers renewal without altering exported JSON.
 The consumer asserts one rotated refresh, one fresh download, preserved local connection continuity and one confirmed test-boundary import.
 No fixture, verification replacement or authentication bypass enters either deployed binary.
 The script removes generated resources, regenerates the project and preserves logs, result bundle, exports and backend source revision under ignored `TestResults/`.
-Missing-resource skips do not pass this lane; normal unit/Cloud runs skip these two consumers because the separate contract lane supplies their resources.
+Both consumers are required in full automated local, GitHub CI and Xcode Cloud test runs. The shared preparation script generates resources from the clean pinned backend before test-project generation; it installs the backend SDK if unavailable. Missing resources fail the tests instead of skipping. GitHub CI prepares the backend checkout and SDK before its full suite, and Xcode Cloud prepares resources in its post-clone hook. Direct Xcode test runs require preparation first. The local Cloud preflight runs the recovery UI check once at standard text size and once at maximum accessibility text size; extra repetitions are reserved for investigating intermittent or timing-sensitive failures.
 
 Run one build runner at a time: iOS wrappers use `-jobs 1 -parallel-testing-enabled NO`; the contract exporter uses serial Release .NET execution and rejects warnings.
 Keep the strict Tandem `eventCodes` regression and synthetic `/api/v1/sync/tandem` HTTP 409 protection in the full backend suite.
