@@ -36,16 +36,17 @@
 4. Confirmed Health writes must remain ledgered even when cancellation or replacement prevents publishing sync success.
 5. Normal renewal must preserve the history cursor and deduplication state; changing Tandem accounts must not inherit another account's cursor.
 
-## Source completion and local validation status (October 11)
+## Source completion and local validation status (October 12)
 
 Tasks 1–6 have completed source implementation and independent scoped review, including bounded attempt diagnostics, actual backend-to-iOS session-contract tests and narrative/operations documentation.
 Task 7's focused lifecycle and accessibility corrections have also passed independent scoped review.
-Local validation passed the pinned cross-repository contract lane, backend Release build and all 309 backend tests, and the entire required Xcode 27.0/iOS 27.0 isolated-iPhone-SE wrapper on frontend source `ad56b9a65fe57a83ed4a8fa6e4b64a91b6e71b5b`.
-The final full suite recorded 400 tests: 398 passed, two documented absent-export consumers skipped and separately covered by the pinned contract lane, and zero failures.
+Local validation passed the pinned cross-repository contract lane, backend Release build and all 309 backend tests, and the entire required Xcode 27.0/iOS 27.0 isolated-iPhone-SE wrapper on final frontend source `03c3d00f5157e052739abcdc58857baea933abe8`.
+The final full suite recorded 404 tests: 402 passed, two documented absent-export consumers skipped and separately covered by the current-source pinned contract lane, and zero failures.
 All five standard and five actual maximum-accessibility preview repetitions passed; separate unsigned Beta and Release generic-iOS compilation/archive checks passed, with zero compiler/build-tool warnings throughout.
 Earlier failed attempts remain preserved in the local evidence; focused or partial passes were not substituted for the final complete wrapper.
-Fresh complete-branch review remains pending before source delivery and a Cloud candidate.
-Per-repository signed commits have not been pushed, deployed or distributed; unsigned local archives establish compilation only.
+Fresh complete-branch review and scoped re-review of its final Health-submission execution guard and joined-subscription correlation fixes are complete, with no remaining findings.
+Signed source commits and local validation evidence are complete; source delivery is distinct from deployment and distribution.
+This implementation performed no live deployment or distribution; unsigned local archives establish compilation only.
 All Cloud candidate/distribution and physical-device/release gates remain pending, including genuine App Attest/Health acceptance and two naturally granted background attempts.
 
 ## Task 1: Separate connection continuity from rotating credentials
@@ -145,7 +146,7 @@ Apple documents reuse of attested keys and increasing assertion counters, and di
 - [x] Run focused regressions first and the new cross-repository contract lane. Every specified failure must be reproduced before its fix; keep raw failure and success evidence.
 - [x] Run backend Release build and full tests: `dotnet build PumpSync.Backend.slnx --configuration Release` and `dotnet test PumpSync.Backend.slnx --configuration Release`. Run `git diff --check` in each changed repository.
 - [x] Regenerate through XcodeGen if needed. Run `bash scripts/ios/validate-cloud-tests.sh` on the verified Cloud Xcode build and iOS 27 runtime, including the full suite on the isolated iPhone SE and all standard/maximum-accessibility preview repetitions. Run Beta and Release compilation/archive checks as separate configuration gates. A focused test or larger-device pass is insufficient.
-- [ ] Perform a fresh independent review of the complete change, concentrating on persistence transitions, cancellation ordering, all session assignments, preview callers, Health commit checks, StoreKit updates, and hosted/self-hosted compatibility. Resolve findings before a Cloud candidate.
+- [x] Perform a fresh independent review of the complete change, concentrating on persistence transitions, cancellation ordering, all session assignments, preview callers, Health commit checks, StoreKit updates, and hosted/self-hosted compatibility. Resolve findings before a Cloud candidate.
 - [ ] Commit focused changes and record exact source SHAs and evidence. Start one Xcode Cloud candidate only after the local gates pass. Verify Test, Archive, and actual internal TestFlight assignment separately; do not promise Cloud success from a local pass.
 - [ ] Validate the candidate on the existing physical iPhone without uninstalling or resetting its Health data: ordinary foreground sync, repeat-sync deduplication, foreground recovery after token expiry, and real-preview dismissal. Inject synthetic records/failures only into test-target doubles; no fake Health writes on this phone.
 - [ ] Observe at least two naturally granted background attempts after access-token expiry with an active entitlement and the warm nonproduction backend. Review backend logs before asking the user to open the app; then correlate support-bundle task stages, real Tandem requests, and confirmed client completion. If no task is granted, record scheduling as inconclusive rather than declaring success or manufacturing a system execution.
