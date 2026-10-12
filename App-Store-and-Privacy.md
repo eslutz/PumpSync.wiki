@@ -14,7 +14,7 @@ Current App Store evidence lives in [`PumpSync/docs/app-store/`](https://github.
 
 A public synthetic demo backend is not an Apple requirement.
 The current synthetic Health import walkthrough must not be used on personal or reviewer devices.
-The approved architecture retains the public service for authenticated sample preview and blocks synthetic Health writes.
+The dedicated client Sample Preview flow is removed. A replacement demonstration mode requires an agreed review arrangement, and synthetic Health writes remain blocked.
 See [[App Review access plan|App-Review-Access-Plan]] for implementation planning, verified requirements, and the unresolved Apple-confirmation gate.
 
 ## StoreKit Routing
@@ -85,8 +85,8 @@ The medical disclaimer is published on the website and rendered on every page th
 
 ## Safe preview candidate acceptance
 
-Preview-capable rollout remains pending. Verify authenticated **Settings → Sample Preview** connection, public credential validation, Past 2 days/U100 defaults, converted row details, invalid-input/network recovery, retry, dismissal, and background cancellation. No Health permission is needed. Confirm zero synthetic Health writes and byte-for-byte preservation of live configuration, credential records, concentration, ledger, and metadata with test-target instrumentation; screenshot inspection alone cannot prove this boundary.
+Settings → Developer → Diagnostics → Inspect source data provides optional read-only inspection using the current real connection. Inspection performs no Health write, ledger, watermark, scheduler, or live preference mutation. Records are cleared on dismissal/backgrounding. The dedicated Sample Preview feature is removed; any replacement demonstration mode requires the approval process in [App Review access plan](App-Review-Access-Plan). Legitimate manual and automatic imports retain their guarded Health adapter.
 
-Verify optional real **Preview Import** with denied Health permission; it reports downloaded records (including already imported records), effective window and concentration, never imported/new counts. It closes back to normal Sync and cannot commit cached rows. Test missing/unknown/inconsistent/stale provenance and all manual/app-open/granted-background/retry entry points.
+Verify optional real **Settings → Developer → Diagnostics → Inspect source data** with denied Health permission; it reports downloaded records (including already imported records), effective window and concentration, never imported/new counts. It closes back to diagnostics and cannot commit cached rows. Test missing/unknown/inconsistent/stale provenance and all manual/app-open/granted-background/retry entry points.
 
 Actual iPhone Secure Enclave/App Attest authentication, legitimate Health writes and repeat-sync deduplication, spoken VoiceOver, hosted purchase/restore, and distribution-specific acceptance remain separate release gates. Preserve personal data and use an agreed device arrangement for reinstall/reset tests. Apple's confirmation of the sample-preview plus legitimate-import-video arrangement is still pending; do not send or submit this draft without authorization.

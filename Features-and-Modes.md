@@ -22,7 +22,7 @@ PumpSync does not read unrelated Apple Health data and does not use HealthKit da
 | --- | --- | --- | --- |
 | PumpSync | User subscribes or restores the PumpSync auto-renewable subscription in the iOS app. | Backend validates the signed App Store transaction and protocol 3 App Attest request binding, then issues a renewable device-bound session. Hosted access fails closed on proof or local receipt-validation failure; optional Apple risk assessment is observe-only. | Azure Table Storage for hosted operational state. |
 | Self-hosted | User enters their own backend base URL in app settings. | Backend verifies a signature from an on-device Secure Enclave P-256 key; it has no App Store or Apple authentication dependency. | SQLite by default. |
-| Synthetic demo/App Review | Settings → Sample Preview uses an isolated authenticated demo session and in-memory demo credentials (preview-capable release). | Backend runs `SelfHosted` + `SyntheticDemo`; no Tandem network calls are made. | SQLite by default. |
+| Synthetic backend/testing | No client sample entry point; future App Review use requires approval. | Backend runs `SelfHosted` + `SyntheticDemo`; no Tandem network calls are made. | SQLite by default. |
 
 Sign in with Apple is intentionally not part of the current access flow.
 
@@ -79,6 +79,6 @@ This documents the new local candidate contract; rollout and actual-device accep
 
 `POST /api/v1/preview/tandem` accepts the existing sync request fields, requires normal session/access checks, shares the aggregate download rate limit, and reuses normalization without claiming a client Health commit. Synthetic `POST /api/v1/sync/tandem` returns HTTP 409 `synthetic_preview_only` without samples, including for legacy clients. Unsupported servers require upgrade, with no preview-to-sync fallback.
 
-Optional real Preview Import and separate foreground-only Sample Preview render read-only converted records. Preview has no Health authorization/write, ledger, watermark, scheduler, or live preference mutation. Records are cleared on dismissal/backgrounding; demo credentials/tokens remain in memory. Legitimate manual and automatic imports retain their existing behavior through the guarded Health adapter.
+Settings → Developer → Diagnostics → Inspect source data provides optional read-only inspection using the current real connection. Inspection performs no Health write, ledger, watermark, scheduler, or live preference mutation. Records are cleared on dismissal/backgrounding. The dedicated Sample Preview feature is removed; any replacement demonstration mode requires the approval process in [App Review access plan](App-Review-Access-Plan). Legitimate manual and automatic imports retain their guarded Health adapter.
 
 Deploy the protected demo image first, drain every old serving replica, then deploy provenance-capable real backends before distributing the new app. Use an immutable released commit SHA; verify authentication, capabilities, preview provenance, and synthetic legacy rejection. Rollback must retain synthetic-import protection. The minimum compatible backend release is the release tag selected for this contract; no numeric version is assigned yet.

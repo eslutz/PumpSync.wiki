@@ -1,5 +1,7 @@
 # Authentication and sync reliability implementation plan
 
+Current product update (2026-10-12): the dedicated Sample Preview flow is removed. Real source inspection is available only under Developer diagnostics. See [App Review access plan](App-Review-Access-Plan) for the required approval process before any replacement demonstration mode. Historical preview-specific steps below are superseded where they refer to that removed flow.
+
 > **For agentic workers:** Use `superpowers:subagent-driven-development` or `superpowers:executing-plans` to implement the tasks below. Complete each task's regression tests and review before advancing. Source implementation is now authorized. Completed source work, independent reviews, candidate distribution and physical release acceptance are separate gates.
 
 **Goal:** Make expired-session recovery lead reliably to an owned sync, while preserving authentication strength, verified data provenance, duplicate prevention, and existing Apple Health data.
