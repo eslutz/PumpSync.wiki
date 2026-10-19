@@ -115,3 +115,18 @@ This documents the new local candidate contract; rollout and actual-device accep
 Settings → Developer → Diagnostics → Inspect source data provides optional inspection through the current real connection; see [source data inspection](Architecture#source-data-inspection) for its retention, refresh, and Apple Health boundaries. The dedicated Sample Preview feature is removed; any replacement demonstration mode requires the approval process in [App Review access plan](App-Review-Access-Plan). Legitimate manual and automatic imports retain their guarded Health adapter.
 
 Deploy the protected demo image first, drain every old serving replica, then deploy provenance-capable real backends before distributing the new app. Use an immutable released commit SHA; verify authentication, capabilities, preview provenance, and synthetic legacy rejection. Rollback must retain synthetic-import protection. The minimum compatible backend release is the release tag selected for this contract; no numeric version is assigned yet.
+
+## Correlating app and backend activity
+
+Updated iOS support bundles connect an owned sync operation to its individual HTTP requests and the backend's distributed traces.
+Each transmission has a distinct request reference, including retries; recovery and download requests share the owning operation UUID.
+The trigger reports the client's claimed `background`, `appOpen`, or `manual` context and is diagnostic metadata only.
+Azure proves server receipt and completion; the app proves its execution context and Health import outcome.
+A coalesced recovery request keeps its creating task's diagnostic context, and its bounded request history is copied into joining sync attempts.
+For recovery started before an owned sync, use the copied request references to find the associated Azure traces.
+Older clients remain supported, but historical requests cannot acquire the new metadata retroactively.
+
+Expected first-use rate-limit bucket misses now return empty successful queries instead of dependency 404s.
+Entitlement enforcement emits categorical allowed/denied decisions without transaction receipts, account identifiers, or exact expiration dates.
+These decisions distinguish missing, expired, revoked, and inactive records from storage faults; session refresh remains separate from subscription access and sync completion.
+See the [backend observability reference](https://github.com/eslutz/PumpSync-Backend/blob/main/docs/backend-observability.md) for exact fields, categories, retention limits, and operational queries.
