@@ -105,6 +105,9 @@ PumpSync imports available basal insulin, bolus insulin, and carbohydrate record
 Insulin amounts are converted using the selected concentration; carbohydrate amounts are unchanged.
 Sync Now requests a foreground sync without waiting for the freshness threshold.
 On app activation, foreground recovery attempts a sync if no successful sync exists or the last successful sync is at least four hours old, after checking the current connection, account, and access requirements.
+The sync icon stays still and the button retains its normal title while foreground connection recovery and freshness evaluation are pending.
+Visible syncing progress starts when the automatic check permits a sync attempt or the user taps Sync Now.
+When connection, account, and Health prerequisites permit, Sync Now remains available during that check and joins the existing execution, requesting a sync regardless of freshness.
 Already-running sync work is shared rather than duplicated.
 
 Background requests specify an earliest start four hours after scheduling; this is not a four-hour deadline or a guarantee that Apple Health is less than four hours behind.
