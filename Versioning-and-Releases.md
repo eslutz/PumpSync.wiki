@@ -24,6 +24,18 @@ Build 7 is the protocol 3 migration candidate for marketing version `1.0.0`; it 
 
 After Apple accepts the final production build, create `v1.0.0` on that build's exact source commit and publish one GitHub Release. Never move the stable tag. After `1.0.0` is public, any changed app release advances to `1.0.1`, `1.1.0`, or `2.0.0` according to the change.
 
+### Xcode Cloud validation and internal beta
+
+Use the manual **PumpSync Validation** workflow for routine app checks.
+Use the separate manual **PumpSync Internal Beta** workflow when a new TestFlight build is intended; it retains required tests on the release candidate before distribution.
+Both workflows use Xcode 27.1 (27A9275) and one iPhone SE (3rd generation) simulator on iOS 27.0, with cached builds enabled.
+These settings permit cache reuse; measured compute savings are not established.
+Run the frontend's required local Cloud preflight before starting either workflow.
+On November 4, 2026, the pinned local preflight passed the full 32-test UI suite and both dedicated large-text recovery checks for frontend commit `e5398dbc9c8f111b97ac3f02721203c24da52645`.
+Internal Beta Build 51 was then created from `main`; creation and queue acceptance do not establish hosted test success or TestFlight availability.
+Check the [Build 51 results](https://appstoreconnect.apple.com/teams/1f3fb703-e0b0-42fc-bc0b-d00a3bfdf58e/xcode-cloud/products/2E9036C0-9B68-4B35-9F7C-1867AB66EAC1/builds/46c6f0f3-e98e-4e6d-bc15-7aa7e36c2d5b/summary) for the hosted outcome.
+Exact workflow settings and rollback evidence live in the frontend [Xcode Cloud runbook](https://github.com/eslutz/PumpSync/blob/main/Documentation/app-store/xcode-cloud/README.md).
+
 ## Backend and Container Images
 
 `VersionPrefix` in `Directory.Build.props` is authoritative for backend assemblies, tools, the capabilities response, and OCI image metadata. `/api/v1/capabilities` returns the deployed component version as `serviceVersion`.

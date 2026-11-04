@@ -119,6 +119,9 @@ Deploy the protected demo image first, drain every old serving replica, then dep
 ## Correlating app and backend activity
 
 Updated iOS support bundles connect an owned sync operation to its individual HTTP requests and the backend's distributed traces.
+The backend implementation is deployed to hosted nonproduction: on November 4, 2026, Azure revision `ca-pumpsync-nonprod-api--0000050` was healthy, running commit `aa67a570c93fb77ed84a48d3caaf8ec86bd2ecd4` with 100% of traffic.
+The [deployment run](https://github.com/eslutz/PumpSync-Backend/actions/runs/39255229777) and [backend CI](https://github.com/eslutz/PumpSync-Backend/actions/runs/39254453538) succeeded.
+This verifies the hosted nonproduction deployment; it does not establish rollout to the separate demo image, self-hosted installations, or successful end-to-end imports on every client.
 Each transmission has a distinct request reference, including retries; recovery and download requests share the owning operation UUID.
 The trigger reports the client's claimed `background`, `appOpen`, or `manual` context and is diagnostic metadata only.
 Azure proves server receipt and completion; the app proves its execution context and Health import outcome.
