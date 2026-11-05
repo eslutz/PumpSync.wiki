@@ -119,9 +119,10 @@ Deploy the protected demo image first, drain every old serving replica, then dep
 ## Correlating app and backend activity
 
 Updated iOS support bundles connect an owned sync operation to its individual HTTP requests and the backend's distributed traces.
-The backend implementation is deployed to hosted nonproduction: on November 4, 2026, Azure revision `ca-pumpsync-nonprod-api--0000050` was healthy, running commit `aa67a570c93fb77ed84a48d3caaf8ec86bd2ecd4` with 100% of traffic.
-The [deployment run](https://github.com/eslutz/PumpSync-Backend/actions/runs/39255229777) and [backend CI](https://github.com/eslutz/PumpSync-Backend/actions/runs/39254453538) succeeded.
-This verifies the hosted nonproduction deployment; it does not establish rollout to the separate demo image, self-hosted installations, or successful end-to-end imports on every client.
+The Application Insights 3.x backend is deployed to hosted nonproduction, with a successful deployment and live ingestion verification on November 4, 2026.
+Synthetic requests verified request correlation, log scopes, and health-probe filtering; a subsequent successful app sync verified correlated Tandem dependencies with sanitized URLs and metadata.
+The observed samples establish nonproduction behavior; production, the separate demo deployment, and self-hosted installations require their own verification.
+Exact deployed revisions, CI/deployment links, counts, and the Azure exporter's dependency-name behavior are recorded in the [backend deployment and live verification record](https://github.com/eslutz/PumpSync-Backend/blob/main/docs/backend-observability.md#nonproduction-deployment-and-live-verification-on-november-4-2026).
 Each transmission has a distinct request reference, including retries; recovery and download requests share the owning operation UUID.
 The trigger reports the client's claimed `background`, `appOpen`, or `manual` context and is diagnostic metadata only.
 Azure proves server receipt and completion; the app proves its execution context and Health import outcome.
