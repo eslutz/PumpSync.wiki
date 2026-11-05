@@ -51,3 +51,9 @@ The backend `v1.0.0` tag and GitHub Release may be created before or after the a
 Before creating a stable tag, verify the worktree is clean, `HEAD` matches its upstream, and the tag is absent locally and remotely. Run the component's complete tests and release checks, then record the source commit, build number where applicable, container digest, and deployed image revision in the release evidence.
 
 If a release candidate changes before production acceptance, keep the intended SemVer version and create a new TestFlight build or backend SHA artifact. Create the stable tag only when that component's production artifact is final.
+
+## Hosted purchase environment and review gates
+
+The iOS client routes StoreKit-verified sandbox entitlements to the fixed nonproduction service and production entitlements to production, including purchases made during review of a Release archive. A persisted environment and backend-bound session govern relaunch and background recovery. Missing bindings require foreground recovery; self-hosted connections remain independent. Each backend continues to enforce its own App Store environment and the existing `/api/v1` contract.
+
+Exact frontend configuration and isolation behavior are documented in the [hosted routing reference](https://github.com/eslutz/PumpSync/blob/main/Documentation/app-store/hosted-environment-routing.md). Routing implementation is not production deployment or review-readiness evidence. Verify production ingress, TLS, readiness, immutable revision, notifications, pinned frontend preflight, and physical-device behavior before distribution. Reviewer access remains a separate required gate; do not submit either review while that arrangement is deferred.
