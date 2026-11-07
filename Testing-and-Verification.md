@@ -196,3 +196,20 @@ Settings → Developer → Diagnostics → Inspect source data provides optional
 Verify optional real **Settings → Developer → Diagnostics → Inspect source data** with denied Health permission; it reports downloaded records (including already imported records), effective window and concentration, never imported/new counts. It closes back to diagnostics and cannot commit cached rows. Test missing/unknown/inconsistent/stale provenance and all manual/app-open/granted-background/retry entry points.
 
 Actual iPhone Secure Enclave/App Attest authentication, legitimate Health writes and repeat-sync deduplication, spoken VoiceOver, hosted purchase/restore, and distribution-specific acceptance remain separate release gates. Preserve personal data and use an agreed device arrangement for reinstall/reset tests. Apple's confirmation of the sample-preview plus legitimate-import-video arrangement is still pending; do not send or submit this draft without authorization.
+
+## iOS design-review remediation
+
+The November 6 review tracks findings F01–F17 in the frontend's `Documentation/reviews/2026-11-06-design-remediation.md`.
+Connection edits are drafts until candidate authentication and durable activation succeed.
+Sync summaries describe the current pump account and server; token renewal does not reset that scope.
+Partial Health access imports permitted types and preserves replay coverage for deferred records within the upstream history window.
+
+Source validation uses the latest stable Xcode, with a minimum of 27.2, instead of the previous 27.1 release-candidate pin.
+The compact preflight retains iPhone SE (3rd generation) on iOS 27.0; also check a supported modern iPhone on the latest installed runtime.
+Keep simulator, physical-device, hosted workflow configuration, deployment, distribution, and human acceptance separate.
+The actual Xcode Cloud setting must be read back before claiming its toolchain has changed.
+
+Eric Slutz confirmed the U-100 baseline for all pump algorithms and provided data during the design-review remediation. Apply the selected concentration factor uniformly to insulin quantities, leaving carbohydrate grams unchanged; the frontend review records the confirmation and regression evidence. Manual and physical-device acceptance checks are deferred by the owner.
+Test failure, cancellation, no-op success, permission restoration, and account/server replacement alongside the main UI flows.
+Retain before/after captures, accessibility audit findings, VoiceOver transcripts, and redacted example exports.
+Public data-handling and deletion commitments remain canonical on the [website](https://pumpsync.ericslutz.dev/privacy/).
