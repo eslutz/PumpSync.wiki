@@ -213,3 +213,7 @@ Eric Slutz confirmed the U-100 baseline for all pump algorithms and provided dat
 Test failure, cancellation, no-op success, permission restoration, and account/server replacement alongside the main UI flows.
 Retain before/after captures, accessibility audit findings, VoiceOver transcripts, and redacted example exports.
 Public data-handling and deletion commitments remain canonical on the [website](https://pumpsync.ericslutz.dev/privacy/).
+
+November 7 hosted acceptance passed on frontend implementation commit `8e3ebf1`: GitHub iOS CI and both Cloud runs (Validation 52 and Beta 53) passed all 467 tests.
+The Beta archive and processing succeeded; build 53 is available to Internal Testers with API state `IN_BETA_TESTING`.
+Manual/physical-device acceptance remains deferred; the frontend review and Cloud runbook retain the detailed evidence and configuration-repair boundary.

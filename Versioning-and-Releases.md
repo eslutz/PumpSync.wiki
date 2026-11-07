@@ -28,7 +28,7 @@ After Apple accepts the final production build, create `v1.0.0` on that build's 
 
 Use the manual **PumpSync Validation** workflow for routine app checks.
 Use the separate manual **PumpSync Internal Beta** workflow when a new TestFlight build is intended; it retains required tests on the release candidate before distribution.
-The last recorded hosted configuration used Xcode 27.1 (27A9275) and one iPhone SE (3rd generation) simulator on iOS 27.0, with cached builds enabled. Source validation now requires the latest stable Xcode (27.2 or newer); read back the actual hosted workflow settings before claiming Cloud has adopted that toolchain.
+November 7 API readback confirmed Latest Release Xcode (currently 27.2) on Validation, External Beta and App Store Release; their compact test destination uses the supported iOS 27.2 runtime. The existing Internal Beta workflow requires a browser repair before use. See the frontend Cloud runbook for configuration, rollback and the temporary archive-to-internal-testing route.
 These settings permit cache reuse; measured compute savings are not established.
 Run the frontend's required local Cloud preflight before starting either workflow.
 On November 4, 2026, the pinned local preflight passed the full 32-test UI suite and both dedicated large-text recovery checks for frontend commit `e5398dbc9c8f111b97ac3f02721203c24da52645`.
