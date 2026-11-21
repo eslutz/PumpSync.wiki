@@ -1,5 +1,7 @@
 # Features and Modes
 
+The direct-client internal beta candidate provides free on-device import from Tandem Source. [Architecture](Architecture#direct-client-internal-beta-candidate) describes its data flow and upgrade behavior. The service modes below apply to earlier versions.
+
 PumpSync has one iOS app and one backend API that supports hosted service, real self-hosting, and synthetic demo/App Review flows.
 
 ## iOS App Features
