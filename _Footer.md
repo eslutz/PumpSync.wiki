@@ -1,1 +1,1 @@
-PumpSync documentation: [iOS repository](https://github.com/eslutz/PumpSync) · [Legacy backend repository](https://github.com/eslutz/PumpSync-Backend) · [Issues](https://github.com/eslutz/PumpSync/issues)
+PumpSync documentation: [iOS repository](https://github.com/eslutz/PumpSync) · [Issues](https://github.com/eslutz/PumpSync/issues)

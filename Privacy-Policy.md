@@ -11,4 +11,3 @@ For implementation details behind the public policy, see:
 
 - [[App Store and Privacy|App-Store-and-Privacy]]
 - [[Features and Modes|Features-and-Modes]]
-- [[Backend Operations|Backend-Operations]]
