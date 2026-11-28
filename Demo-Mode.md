@@ -1,5 +1,7 @@
 # Demo mode
 
+> **Historical reference.** This page describes the former server-backed architecture. The hosted service has been retired and the current app connects directly to Tandem. See [Architecture](Architecture) for the current client.
+
 The client’s dedicated Sample Preview feature has been removed.
 There is currently no supported demonstration-mode entry point in the app.
 The separately deployed synthetic backend and its synthetic-import rejection remain infrastructure/testing facilities; their existence is not an approved App Review access arrangement.

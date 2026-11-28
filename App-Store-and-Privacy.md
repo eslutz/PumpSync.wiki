@@ -1,5 +1,11 @@
 # App Store and Privacy
 
+Current App Store and TestFlight qualification follows the [direct beta acceptance instructions](https://github.com/eslutz/PumpSync/blob/main/Documentation/app-store/direct-beta.md). The [public Privacy Policy](https://pumpsync.ericslutz.dev/privacy/) and [deletion instructions](https://pumpsync.ericslutz.dev/privacy/data-deletion/) describe current behavior.
+
+## Historical service-backed references
+
+The remaining material documents earlier releases and workflows.
+
 PumpSync's App Store and legal assets live in the iOS repository. Backend privacy and operational retention behavior is documented in the backend repository and summarized here.
 
 ## App Store Evidence

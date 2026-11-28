@@ -1,5 +1,11 @@
 # Versioning and Releases
 
+The current release path is the free direct-client beta. Use the [direct beta acceptance instructions](https://github.com/eslutz/PumpSync/blob/main/Documentation/app-store/direct-beta.md). Verify simulator checks, signed archive, TestFlight availability, and physical-device acceptance independently.
+
+## Historical service-backed references
+
+The remaining material documents earlier releases and workflows.
+
 PumpSync uses component-owned [Semantic Versioning](https://semver.org/) for the iOS app and backend. The app and backend begin at `1.0.0` but advance independently. The public website and this wiki are not versioned components.
 
 ## Version Format

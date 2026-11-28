@@ -1,5 +1,7 @@
 # Backend Operations
 
+> **Historical reference.** This page describes the former server-backed architecture. The hosted service has been retired and the current app connects directly to Tandem. See [Architecture](Architecture) for the current client.
+
 PumpSync.backend runs the same ASP.NET Core container image for hosted service and self-host/demo distribution, with different configuration.
 
 ## Hosted Mode

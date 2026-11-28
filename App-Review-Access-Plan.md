@@ -1,5 +1,7 @@
 # App Review access plan
 
+> **Historical reference.** This page describes the former server-backed architecture. The hosted service has been retired and the current app connects directly to Tandem. See [Architecture](Architecture) for the current client.
+
 Updated 2026-10-12. The dedicated Sample Preview experience is removed from the client source. No replacement demonstration mode is approved or implemented, and no request has been sent to Apple as part of this change.
 
 ## Current decision

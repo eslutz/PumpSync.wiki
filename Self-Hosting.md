@@ -1,5 +1,7 @@
 # Self-Hosting
 
+> **Historical reference.** This page describes the former server-backed architecture. The hosted service has been retired and the current app connects directly to Tandem. See [Architecture](Architecture) for the current client.
+
 Self-hosting is for users with real Tandem accounts who want to run their own PumpSync-compatible backend. This page is the end-to-end walkthrough; the backend repository's [`docs/docker-self-host.md`](https://github.com/eslutz/PumpSync-Backend/blob/main/docs/docker-self-host.md) is the repo-local quickstart these steps stay in sync with.
 
 Want to try PumpSync without a Tandem account first? See [[Demo Mode|Demo-Mode]] instead.

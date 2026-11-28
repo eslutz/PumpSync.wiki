@@ -1,5 +1,11 @@
 # Contributing
 
+Use the owning repository’s guide for iOS, website, or wiki changes. The main app repository owns the direct Tandem integration and Apple Health writes. Keep public policy in the website and cross-project narrative here. The legacy backend repository is a historical reference for earlier service-backed releases.
+
+## Historical service-backed references
+
+The remaining material documents earlier releases and workflows.
+
 PumpSync changes should preserve the repository boundary, privacy model, and route contract.
 
 ## Before You Start

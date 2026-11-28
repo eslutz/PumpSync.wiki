@@ -1,14 +1,18 @@
 # Architecture
 
-## Direct-client internal beta candidate
+## Direct-client beta
 
 The iPhone uses the account’s regional Tandem service for sign-in and pump-log downloads. Swift converts delivered boluses, completed basal intervals, and linked carbohydrates into HealthKit samples. The app applies the selected concentration and Health write permissions, then records the identifiers of confirmed writes on the device. Manual sync, app-open catch-up, and iOS background refresh share one import operation. Source inspection uses the same download and conversion code and is read-only.
 
 Upgrades validate the saved account directly before enabling sync. Matching hosted-account history carries forward. For a custom server or unbound history, the initial import range applies and the device retains duplicate protection. An existing installation ID remains available for legacy deletion requests. New installations use the free direct connection.
 
+Current automatic sync waits an hour after the last successful import. Manual sync bypasses that local window. See [Features and Modes](Features-and-Modes) for timing and history.
+
 Internal acceptance covers a fresh installation, an upgrade, repeated imports, and physical-device background delivery. The release record distinguishes fixture coverage from live verification.
 
-## Service-backed versions
+## Historical service-backed architecture
+
+The following sections describe retired service-backed versions and their former operational contracts. The current app has no dependency on this backend, and the hosted Azure deployment has been retired.
 
 PumpSync is split across a frontend-only iOS repository and a backend-only ASP.NET Core repository. The iOS app owns Apple-platform behavior and App Store assets. The backend owns service tokens, Tandem Source integration, sample normalization, subscription verification, self-hosting, demo mode, storage, and deployment.
 
