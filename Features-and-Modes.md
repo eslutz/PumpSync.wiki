@@ -1,6 +1,6 @@
 # Features and Modes
 
-The direct-client beta supports US and European Tandem Source accounts. It requires a Tandem account and Apple Health write access for the data types you want to import. The beta is free and requires no PumpSync account, subscription, or server configuration.
+PumpSync is a one-time $2.99 purchase on the App Store. It supports US and European Tandem Source accounts. It requires a Tandem account and Apple Health write access for the data types you want to import. PumpSync requires no separate account, subscription, or server configuration.
 
 ## Sync and history
 

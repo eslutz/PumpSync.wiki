@@ -1,6 +1,6 @@
 # PumpSync
 
-PumpSync is a SwiftUI app that imports insulin and carbohydrate records from Tandem Source directly into Apple Health. The current implementation is a free direct-client beta. The app connects to Tandem over HTTPS and processes records on the device.
+PumpSync is a SwiftUI app that imports insulin and carbohydrate records from Tandem Source directly into Apple Health. PumpSync is a one-time $2.99 purchase on the App Store. The app connects to Tandem over HTTPS and processes records on the device.
 
 - [Getting started](Getting-Started)
 - [Features and sync behavior](Features-and-Modes)

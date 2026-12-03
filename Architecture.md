@@ -1,8 +1,8 @@
 # Architecture
 
-## Direct-client beta
+## Direct-to-Tandem sync
 
-The iPhone uses the account’s regional Tandem service for sign-in and pump-log downloads. Swift converts delivered boluses, completed basal intervals, and linked carbohydrates into HealthKit samples. The app applies the selected concentration and Health write permissions, then records the identifiers of confirmed writes on the device. Manual sync, app-open catch-up, and iOS background refresh share one import operation. Source inspection uses the same download and conversion code and is read-only.
+The iPhone uses the account’s regional Tandem service for sign-in and pump-log downloads. Swift converts delivered boluses, completed basal intervals, and linked carbohydrates into HealthKit samples. The app applies the selected concentration and Health write permissions, then records the identifiers of confirmed writes on the device. Manual sync, app-open catch-up, and iOS background refresh share one on-device import operation. Source inspection uses the same download and conversion code and is read-only.
 
 Upgrades validate the saved account directly before enabling sync. The app scopes its sync history to the current account and retains device-level duplicate protection.
 
