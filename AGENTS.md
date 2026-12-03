@@ -23,7 +23,7 @@ Use clear sentence-case headings, short paragraphs, and descriptive link text. D
 
 ## Testing Guidelines
 
-Check every changed internal link, heading anchor, table, and command example. When documenting implementation behavior, verify it against the current owning repository. Updates spanning app and backend behavior should describe boundaries explicitly and preserve the `/api/v1` route terminology.
+Check every changed internal link, heading anchor, table, and command example. When documenting implementation behavior, verify it against the current owning repository. Updates spanning the app and website should describe the boundary explicitly. PumpSync has no backend; the app talks to Tandem Source directly.
 
 ## Commit & Pull Request Guidelines
 
@@ -36,5 +36,4 @@ Assume all wiki content is public. Never include credentials, tokens, private en
 ## Related Project Guides
 
 - [iOS app](../PumpSync.frontend/AGENTS.md)
-- [Backend](../PumpSync.backend/AGENTS.md)
 - [Website](../PumpSync.website/AGENTS.md)
