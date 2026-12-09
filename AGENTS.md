@@ -23,7 +23,7 @@ Use clear sentence-case headings, short paragraphs, and descriptive link text. D
 
 ## Testing Guidelines
 
-Check every changed internal link, heading anchor, table, and command example. When documenting implementation behavior, verify it against the current owning repository. Updates spanning the app and website should describe the boundary explicitly. PumpSync has no backend; the app talks to Tandem Source directly.
+Check every changed internal link, heading anchor, table, and command example. When documenting implementation behavior, verify it against the current owning repository. Updates spanning the app and website should describe the boundary explicitly. The app talks to Tandem Source directly.
 
 ## Commit & Pull Request Guidelines
 
