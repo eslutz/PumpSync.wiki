@@ -19,7 +19,9 @@ If a change has no usable time, the app cannot rule it out for any completed int
 Conflicting rates at the same instant can end the previous interval, but the app cannot use either rate for the next interval.
 When the import would depend on one of these uncertain intervals, the whole attempt fails and the same window remains available for retry.
 
+A delivery with an unreadable amount, identity or timestamp stops the import if it could fall inside the selected range. A recorded zero amount is valid.
 A carbohydrate request can match a completion only if the request has already occurred.
+If a damaged request could affect the match, PumpSync stops instead of reusing an earlier carbohydrate amount. A newer valid request can resolve a damaged request with a known earlier time. A request without a usable time can still affect any completion with a matching ID.
 If the same bolus ID has multiple requests at the latest eligible instant, their carbohydrate amounts must agree. Otherwise the import stops before writing to Health.
 Equivalent repeats produce a single carbohydrate record. A later distinct request supersedes the earlier requests for that ID.
 
