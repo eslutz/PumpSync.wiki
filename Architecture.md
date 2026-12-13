@@ -3,7 +3,10 @@
 ## Direct-to-Tandem sync
 
 On iPhone and iPad, PumpSync signs in to the account’s regional Tandem service and downloads pump logs in an ephemeral session.
-PumpSync uses the assignment with the most recent activity. The app stops and asks the person to check Tandem Source if the latest activity has no assignment ID or if several assignments tie for the latest timestamp. When no activity has a usable timestamp, only a single identifiable assignment can be used.
+PumpSync uses the assignment with the most recent activity.
+A valid upload time can establish the order when the event date is unavailable.
+The app stops and asks the person to check Tandem Source if the latest activity has no assignment ID, several assignments tie for the latest timestamp, or a damaged date prevents it from deciding which pump is current.
+A single identifiable pump needs no comparison.
 The app accepts only a complete HTTP 200 response to each report request. Pending and partial responses leave the previous sync window available for retry, even when the body contains a valid empty list.
 It interprets pump-local timestamps using the requested time zone, respects explicit numeric offsets and imports a basal interval only when its end is known within the requested window.
 It converts delivered boluses, completed basal intervals and linked carbohydrates on the device.
@@ -46,6 +49,7 @@ A different account starts setup with its own history and concentration confirma
 If a saved concentration has no recorded account owner, PumpSync keeps the preference on disk but leaves every concentration unselected. The review requirement survives relaunch until the person confirms a choice or disconnects.
 A previous successful sync cannot substitute for a missing concentration.
 Diagnostics and exports filter account-specific sync events to the current account.
+When iOS requests the share data, PumpSync checks the selection again and cancels the transfer if any entries are no longer available.
 
 After the first successful import, PumpSync requests background refresh for the validated account. Disconnecting cancels the pending request. A temporary Keychain lockout preserves the schedule.
 Automatic sync waits an hour after the last successful import.
