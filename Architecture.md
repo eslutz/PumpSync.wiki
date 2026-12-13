@@ -3,7 +3,7 @@
 ## Direct-to-Tandem sync
 
 On iPhone and iPad, PumpSync signs in to the account’s regional Tandem service and downloads pump logs in an ephemeral session.
-PumpSync uses the assignment with the most recent activity. If different assignments tie for the latest timestamp or none of them has a usable timestamp, the app stops and asks the person to check Tandem Source. A single assignment needs no tie-breaker.
+PumpSync uses the assignment with the most recent activity. The app stops and asks the person to check Tandem Source if the latest activity has no assignment ID or if several assignments tie for the latest timestamp. When no activity has a usable timestamp, only a single identifiable assignment can be used.
 The app accepts only a complete HTTP 200 response to each report request. Pending and partial responses leave the previous sync window available for retry, even when the body contains a valid empty list.
 It interprets pump-local timestamps using the requested time zone, respects explicit numeric offsets and imports a basal interval only when its end is known within the requested window.
 It converts delivered boluses, completed basal intervals and linked carbohydrates on the device.
