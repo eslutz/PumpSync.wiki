@@ -7,7 +7,7 @@ PumpSync uses the assignment with the most recent activity. If different assignm
 The app accepts only a complete HTTP 200 response to each report request. Pending and partial responses leave the previous sync window available for retry, even when the body contains a valid empty list.
 It interprets pump-local timestamps using the requested time zone, respects explicit numeric offsets and imports a basal interval only when its end is known within the requested window.
 It converts delivered boluses, completed basal intervals and linked carbohydrates on the device.
-Source inspection uses the same downloads and conversion without submitting samples or advancing sync history. A new account requires a confirmed concentration before inspection. A temporary network failure leaves the previous preview and its timestamp visible. If Tandem rejects the sign-in or denies access, the preview is cleared.
+Source inspection uses the same downloads and conversion without submitting samples or advancing sync history. Sync and inspection both require a confirmed concentration for the current account. A temporary network failure leaves the previous preview and its timestamp visible. If Tandem rejects the sign-in or denies access, the preview is cleared.
 
 ## Import safeguards
 
@@ -23,9 +23,19 @@ Manual sync, app-open catch-up and background refresh share one import operation
 PumpSync captures the account and insulin concentration and checks that the operation, account and required write permissions are still valid before submitting samples to HealthKit.
 It requests no Health read types.
 The device records keyed hashes of confirmed imports to help avoid duplicates, including writes that finish after the person disconnects. Pruning protects all hashes from the maximum download window, including those from earlier batches.
-When that history is present, a missing device key or malformed hash stops new writes. PumpSync preserves the local history for recovery.
+For new imports a second keyed hash binds the record to its pump assignment and record type. If a later report reuses the same identifier with a different source, the app stops before submitting any records from that report.
+Identifiers saved by earlier versions still prevent a repeat, but have no pump assignment to compare.
+When that history is present, a missing device key, a failed key check or a malformed hash stops new writes. PumpSync preserves the local history for recovery.
+
+## Protected settings and history
+
+The app registers for background refresh before reading the Keychain. A foreground launch and a background wake share the same check of local settings.
+A separate device-only Keychain key protects the concentration, account review status, sync metadata, active checkpoint, attempt history and app event log.
+The app verifies previously protected records before migrating any remaining preferences. If it cannot verify them, it pauses syncing and offers recovery without clearing the stored records.
+
 A different account starts setup with its own history and concentration confirmation.
 If a saved concentration has no recorded account owner, PumpSync keeps the preference on disk but leaves every concentration unselected. The review requirement survives relaunch until the person confirms a choice or disconnects.
+A previous successful sync cannot substitute for a missing concentration.
 Diagnostics and exports filter account-specific sync events to the current account.
 
 After the first successful import, PumpSync requests background refresh for the validated account. Disconnecting cancels the pending request. A temporary Keychain lockout preserves the schedule.

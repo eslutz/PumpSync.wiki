@@ -10,8 +10,10 @@ Setup runs on the Sync tab in four steps, shown across the top of each setup scr
 Reopening PumpSync before you tap **Start first import** keeps your history choice and waits for you to start.
 Switching accounts or disconnecting clears the concentration confirmation and resets the history choice to **Start from now**.
 Updating a password for the same account keeps these settings.
-If PumpSync cannot read the saved concentration or match it to your account, choose it again on Sync or under **Settings → Insulin concentration**. Sync and source inspection wait for a valid choice.
+If your concentration is missing after a sync, unreadable or unlinked to your account, choose it again on Sync or under **Settings → Insulin concentration**.
+Sync and source inspection wait for a valid choice.
+If you see **Saved data unavailable**, unlock your device and tap **Check again**. Keep the app installed while you contact [PumpSync support](https://pumpsync.ericslutz.dev/support/) if the message persists.
 
 After setup, review individual attempts on Sync. Change how far back the list goes with **Show history for**, on Sync or in Settings.
 
-See [Features and Modes](Features-and-Modes) for the automatic sync window and [support](https://pumpsync.ericslutz.dev/support/) for troubleshooting and deletion links.
+See [Features and Modes](Features-and-Modes) for the automatic sync window.
