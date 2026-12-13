@@ -10,6 +10,7 @@ Source inspection uses the same downloads and conversion without submitting samp
 ## Import safeguards
 
 The first import waits for the person to choose a history range and start it.
+PumpSync limits each download to 14 elapsed days. It rejects impossible timestamps and conflicting event sequences. A basal interval can begin before the selected range if it ends within the range.
 Manual sync, app-open catch-up and background refresh share one import operation.
 PumpSync captures the account and insulin concentration and checks that the operation, account and required write permissions are still valid before submitting samples to HealthKit.
 It requests no Health read types.
@@ -17,6 +18,7 @@ The device records keyed hashes of confirmed imports to help avoid duplicates, i
 A different account starts setup with its own history and concentration confirmation.
 Diagnostics and exports filter account-specific sync events to the current account.
 
+After the first successful import, PumpSync requests background refresh for the validated account. Disconnecting cancels the pending request. A temporary Keychain lockout preserves the schedule.
 Automatic sync waits an hour after the last successful import.
 Manual sync bypasses that local window.
 Both honor retry deadlines from Tandem.
