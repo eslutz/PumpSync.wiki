@@ -7,7 +7,7 @@ PumpSync uses the assignment with the most recent activity. If different assignm
 The app accepts only a complete HTTP 200 response to each report request. Pending and partial responses leave the previous sync window available for retry, even when the body contains a valid empty list.
 It interprets pump-local timestamps using the requested time zone, respects explicit numeric offsets and imports a basal interval only when its end is known within the requested window.
 It converts delivered boluses, completed basal intervals and linked carbohydrates on the device.
-Source inspection uses the same downloads and conversion without submitting samples or advancing sync history.
+Source inspection uses the same downloads and conversion without submitting samples or advancing sync history. A new account requires a confirmed concentration before inspection. A temporary network failure leaves the previous preview and its timestamp visible. If Tandem rejects the sign-in or denies access, the preview is cleared.
 
 ## Import safeguards
 
