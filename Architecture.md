@@ -3,7 +3,8 @@
 ## Direct-to-Tandem sync
 
 On iPhone and iPad, PumpSync signs in to the account’s regional Tandem service and downloads pump logs in an ephemeral session.
-PumpSync uses the assignment with the most recent activity.
+Each import and source inspection requests logs for one pump assignment, the one with the most recent activity.
+If a replacement falls within the requested window, the earlier pump’s logs are outside that request. A longer history range cannot add a second assignment.
 A valid upload time can establish the order when the event date is unavailable.
 The app stops and asks the person to check Tandem Source if the latest activity has no assignment ID, several assignments tie for the latest timestamp, or a damaged date prevents it from deciding which pump is current.
 A single identifiable pump needs no comparison.
