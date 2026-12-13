@@ -7,7 +7,9 @@ PumpSync uses the assignment with the most recent activity. If different assignm
 The app accepts only a complete HTTP 200 response to each report request. Pending and partial responses leave the previous sync window available for retry, even when the body contains a valid empty list.
 It interprets pump-local timestamps using the requested time zone, respects explicit numeric offsets and imports a basal interval only when its end is known within the requested window.
 It converts delivered boluses, completed basal intervals and linked carbohydrates on the device.
-Source inspection uses the same downloads and conversion without submitting samples or advancing sync history. Sync and inspection both require a confirmed concentration for the current account. Confirming it in Settings allows inspection before granting Apple Health write access. The first import still requires write access and an explicit start. A temporary network failure leaves the previous preview and its timestamp visible. If Tandem rejects the sign-in or denies access, the preview is cleared.
+Source inspection uses the same downloads and conversion without submitting samples or advancing sync history. Sync and inspection both require a confirmed concentration for the current account. Confirming it in Settings allows inspection before granting Apple Health write access. The first import still requires write access and an explicit start.
+
+The preview keeps the time zone used for the download. On clock-change days, GMT offsets distinguish repeated local times. Intervals that cross midnight show both dates. A temporary network failure leaves the previous preview, load time and time zone visible. A successful refresh uses the new request’s time zone. If Tandem rejects the sign-in or denies access, the preview is cleared.
 
 ## Import safeguards
 
