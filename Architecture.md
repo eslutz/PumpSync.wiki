@@ -22,7 +22,7 @@ When the import would depend on one of these uncertain intervals, the whole atte
 Manual sync, app-open catch-up and background refresh share one import operation.
 PumpSync captures the account and insulin concentration and checks that the operation, account and required write permissions are still valid before submitting samples to HealthKit.
 It requests no Health read types.
-The device records keyed hashes of confirmed imports to help avoid duplicates, including writes that finish after the person disconnects.
+The device records keyed hashes of confirmed imports to help avoid duplicates, including writes that finish after the person disconnects. Pruning protects all hashes from the maximum download window, including those from earlier batches.
 When that history is present, a missing device key or malformed hash stops new writes. PumpSync preserves the local history for recovery.
 A different account starts setup with its own history and concentration confirmation.
 If a saved concentration has no recorded account owner, PumpSync keeps the preference on disk but leaves every concentration unselected. The review requirement survives relaunch until the person confirms a choice or disconnects.
