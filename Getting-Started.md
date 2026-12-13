@@ -2,10 +2,14 @@
 
 Setup runs on the Sync tab in four steps, shown across the top of each setup screen.
 
-1. **Connect Tandem.** Open the direct-client beta and tap **Get started**. Sign in with your Tandem Source email and password and tap **Connect**. PumpSync finds your account's region on its own.
-2. **Allow Apple Health.** Tap **Allow Apple Health access** and turn on the write permissions you want to use (Insulin Delivery and Carbohydrates). PumpSync reads nothing from Apple Health. If access was turned off earlier, follow the steps shown to turn it on in the Health app, then tap **Check again**.
-3. **Confirm insulin.** Choose the concentration in your pump: U-100 (standard), U-200 or U-500. Choosing U-200 or U-500 asks you to confirm, because every insulin amount saved to Apple Health is multiplied by 2 or 5. Tap **Continue**. PumpSync does not start the first import until the concentration is confirmed. You can change it later under **Settings → Insulin concentration**, which applies to future imports only.
+1. **Connect Tandem.** Open PumpSync and tap **Get started**. Sign in with your Tandem Source email and password and tap **Connect**. PumpSync finds your account's region on its own.
+2. **Apple Health.** Tap **Continue** to open the system permission sheet. Choose the write permissions you want to use (Insulin Delivery and Carbohydrates). PumpSync reads nothing from Apple Health. If access was turned off earlier, follow the steps shown to turn it on in the Health app, then tap **Check again**.
+3. **Confirm insulin.** Choose the concentration in your pump (U-100, U-200 or U-500). Choosing U-200 or U-500 asks you to confirm, because every insulin amount saved to Apple Health is multiplied by 2 or 5. Tap **Continue**. PumpSync does not start the first import until the concentration is confirmed. You can change it later under **Settings → Insulin concentration**, which applies to future imports only.
 4. **Choose history.** Choose how far back the first import goes (**Start from now**, **Past 2 days**, **Past 7 days** or **Past 14 days**) and tap **Start first import**. Verify representative insulin and carbohydrate records in Apple Health.
+
+Reopening PumpSync before you tap **Start first import** keeps your history choice and waits for you to start.
+Switching accounts or disconnecting clears the concentration confirmation and resets the history choice to **Start from now**.
+Updating a password for the same account keeps these settings.
 
 After setup, review individual attempts on Sync. Change how far back the list goes with **Show history for**, on Sync or in Settings.
 

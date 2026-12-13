@@ -2,10 +2,25 @@
 
 ## Direct-to-Tandem sync
 
-The iPhone uses the account’s regional Tandem service for sign-in and pump-log downloads. Swift converts delivered boluses, completed basal intervals, and linked carbohydrates into HealthKit samples. The app applies the selected concentration and Health write permissions, then records the identifiers of confirmed writes on the device. Manual sync, app-open catch-up, and iOS background refresh share one on-device import operation. Source inspection uses the same download and conversion code and is read-only.
+On iPhone and iPad, PumpSync signs in to the account’s regional Tandem service and downloads pump logs in an ephemeral session.
+It interprets pump-local timestamps using the requested time zone, respects explicit numeric offsets and imports a basal interval only when its end is known within the requested window.
+It converts delivered boluses, completed basal intervals and linked carbohydrates on the device.
+Source inspection uses the same downloads and conversion without submitting samples or advancing sync history.
 
-Upgrades validate the saved account directly before enabling sync. The app scopes its sync history to the current account and retains device-level duplicate protection.
+## Import safeguards
 
-Current automatic sync waits an hour after the last successful import. Manual sync bypasses that local window. See [Features and Modes](Features-and-Modes) for timing and history.
+The first import waits for the person to choose a history range and start it.
+Manual sync, app-open catch-up and background refresh share one import operation.
+PumpSync captures the account and insulin concentration and checks that the operation, account and required write permissions are still valid before submitting samples to HealthKit.
+It requests no Health read types.
+The device records keyed hashes of confirmed imports to help avoid duplicates, including writes that finish after the person disconnects.
+A different account starts setup with its own history and concentration confirmation.
+Diagnostics and exports filter account-specific sync events to the current account.
 
-Internal acceptance covers a fresh installation, an upgrade, repeated imports, and physical-device background delivery. The release record distinguishes fixture coverage from live verification.
+Automatic sync waits an hour after the last successful import.
+Manual sync bypasses that local window.
+Both honor retry deadlines from Tandem.
+See [Features and Modes](Features-and-Modes) for timing and history.
+
+Internal acceptance covers a fresh installation, an upgrade, repeated imports, and physical-device background delivery.
+The release record distinguishes fixture coverage from live verification.
