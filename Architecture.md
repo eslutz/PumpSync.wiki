@@ -20,6 +20,7 @@ It requests no Health read types.
 The device records keyed hashes of confirmed imports to help avoid duplicates, including writes that finish after the person disconnects.
 When that history is present, a missing device key or malformed hash stops new writes. PumpSync preserves the local history for recovery.
 A different account starts setup with its own history and concentration confirmation.
+If a saved concentration has no recorded account owner, PumpSync keeps the preference on disk but leaves every concentration unselected. The review requirement survives relaunch until the person confirms a choice or disconnects.
 Diagnostics and exports filter account-specific sync events to the current account.
 
 After the first successful import, PumpSync requests background refresh for the validated account. Disconnecting cancels the pending request. A temporary Keychain lockout preserves the schedule.
