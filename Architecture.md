@@ -19,6 +19,10 @@ If a change has no usable time, the app cannot rule it out for any completed int
 Conflicting rates at the same instant can end the previous interval, but the app cannot use either rate for the next interval.
 When the import would depend on one of these uncertain intervals, the whole attempt fails and the same window remains available for retry.
 
+A carbohydrate request can match a completion only if the request has already occurred.
+If the same bolus ID has multiple requests at the latest eligible instant, their carbohydrate amounts must agree. Otherwise the import stops before writing to Health.
+Equivalent repeats produce a single carbohydrate record. A later distinct request supersedes the earlier requests for that ID.
+
 Manual sync, app-open catch-up and background refresh share one import operation.
 PumpSync captures the account and insulin concentration and checks that the operation, account and required write permissions are still valid before submitting samples to HealthKit.
 It requests no Health read types.
