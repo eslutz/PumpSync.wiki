@@ -31,7 +31,8 @@ Diagnostics and exports filter account-specific sync events to the current accou
 After the first successful import, PumpSync requests background refresh for the validated account. Disconnecting cancels the pending request. A temporary Keychain lockout preserves the schedule.
 Automatic sync waits an hour after the last successful import.
 Manual sync bypasses that local window.
-Both honor retry deadlines from Tandem.
+While PumpSync is running, sign-in, source inspection and sync share retry deadlines from Tandem for the same account and region.
+After relaunch, sync and inspection still honor a deadline saved by a previous sync for the current account.
 See [Features and Modes](Features-and-Modes) for timing and history.
 
 Internal acceptance covers a fresh installation, an upgrade, repeated imports, and physical-device background delivery.
