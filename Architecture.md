@@ -32,7 +32,7 @@ Equivalent repeats produce a single carbohydrate record. A later distinct reques
 
 Manual sync, app-open catch-up and background refresh share one import operation.
 PumpSync captures the account and insulin concentration and checks that the operation, account and required write permissions are still valid before submitting samples to HealthKit.
-It requests no Health read types.
+It requests no Health read types. New samples retain the event-derived identifiers and sync version. Insulin samples include the delivery reason. PumpSync keeps the assignment, event list and original report fields out of additional Health metadata. Existing Health records stay unchanged.
 The device records keyed hashes of confirmed imports to help avoid duplicates, including writes that finish after the person disconnects. Pruning protects all hashes from the maximum download window, including those from earlier batches.
 For new imports, keyed hashes bind a record to its pump assignment, type and original measurements. When a device changes time zone, the UTC timestamps in a basal identifier can change. PumpSync also checks the pump event that began the interval. The same event, amount and duration count as a duplicate even under the shifted identifier.
 A different source for the same identifier or a change to the reported amount, unit or duration stops the batch. Changing the concentration in Settings does not alter the original measurements.
