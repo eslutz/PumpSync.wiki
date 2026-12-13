@@ -7,6 +7,8 @@ Setup runs on the Sync tab in four steps, shown across the top of each setup scr
 3. **Confirm insulin.** Choose the concentration in your pump (U-100, U-200 or U-500). Choosing U-200 or U-500 asks you to confirm, because every insulin amount saved to Apple Health is multiplied by 2 or 5. Tap **Continue**. PumpSync does not start the first import until the concentration is confirmed. You can change it later under **Settings → Insulin concentration**, which applies to future imports only.
 4. **Choose history.** Choose how far back the first import goes (**Start from now**, **Past 2 days**, **Past 7 days** or **Past 14 days**) and tap **Start first import**. Verify representative insulin and carbohydrate records in Apple Health.
 
+Setup initially suggests U-100. **Settings → Insulin concentration** shows **Not set** until you confirm a choice. You can also confirm the concentration from Settings after connecting Tandem. Either way, you still choose when to start the first import.
+
 Reopening PumpSync before you tap **Start first import** keeps your history choice and waits for you to start.
 Switching accounts or disconnecting clears the concentration confirmation and resets the history choice to **Start from now**.
 Updating a password for the same account keeps these settings.
