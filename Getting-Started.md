@@ -3,7 +3,7 @@
 Setup runs on the Sync tab in four steps, shown across the top of each setup screen.
 
 1. **Connect Tandem.** Open PumpSync and tap **Get started**. Sign in with your Tandem Source email and password and tap **Connect**. PumpSync tries one Tandem region first based on your device settings. If Tandem rejects your sign-in, PumpSync can try the other region with the same email and password.
-2. **Apple Health.** Tap **Continue** to open the system permission sheet. Choose the write permissions you want to use (Insulin Delivery and Carbohydrates). PumpSync reads nothing from Apple Health. If access was turned off earlier, follow the steps shown to turn it on in the Health app, then tap **Check again**.
+2. **Apple Health.** Tap **Continue** to open the system permission sheet. Choose **Insulin Delivery**, **Carbohydrates**, or both. PumpSync never reads Apple Health data. If access is off, tap **Open Apple Health** and follow the steps shown in PumpSync. Return to PumpSync and tap **Check again** if the prompt is still visible.
 3. **Confirm insulin.** Choose the concentration in your pump (U-100, U-200 or U-500). Choosing U-200 or U-500 asks you to confirm, because every insulin amount saved to Apple Health is multiplied by 2 or 5. Tap **Continue**. PumpSync does not start the first import until the concentration is confirmed. You can change it later under **Settings → Insulin concentration**, which applies to future imports only.
 4. **Choose history.** Choose how far back the first import goes (**Start from now**, **Past 2 days**, **Past 7 days** or **Past 14 days**) and tap **Start first import**. Verify representative insulin and carbohydrate records in Apple Health.
 
