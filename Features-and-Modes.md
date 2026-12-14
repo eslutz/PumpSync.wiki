@@ -12,4 +12,15 @@ Sync history shows attempt results and triggers. Use the **History** menu on Syn
 
 ## Diagnostics
 
-**Settings → Support and diagnostics** has read-only source inspection (**Inspect source data**), the app event log, iOS crash and performance reports, and **Share support bundle**. Diagnostics stay on the device until you share them. Sync details and counts in the log and support bundle are limited to the current account. In the app event log, **Clear all** deletes retained events for all accounts on this device. Performance reports have their own clear action. The bundle is redacted and excludes the Tandem password, tokens, and pump records. Review it before sending. See the [Privacy Policy](https://pumpsync.ericslutz.dev/privacy/) for how emailed bundles are handled.
+**Settings → Support and diagnostics** has read-only source inspection (**Inspect source data**), the app event log, iOS crash and performance reports, and **Share support bundle**.
+When you resize the window or change the text size, Settings keeps the selected event or report open.
+If you clear the log or lose access to that entry, PumpSync hides its details and prevents copying or sharing them.
+
+Diagnostics stay on the device until you share them.
+Sync details and counts in the log and support bundle are limited to the current account.
+In the app event log, **Clear all** deletes retained events for all accounts on this device.
+Performance reports have their own clear action.
+
+The bundle is redacted and excludes the Tandem password, tokens, and pump records.
+Review it before sending.
+See the [Privacy Policy](https://pumpsync.ericslutz.dev/privacy/) for how emailed bundles are handled.
